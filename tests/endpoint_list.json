@@ -1,0 +1,3107 @@
+[
+  {
+    "method": "GET",
+    "path": "/",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Analyst dashboard"
+  },
+  {
+    "method": "GET",
+    "path": "/api/actions",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get automated action execution log"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/check",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Check if running with admin privileges for packet capture"
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/elevate",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Request UAC elevation for live capture"
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/install-npcap",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Download Npcap installer for Windows"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ai/retrain",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Retrain all AI models with sample data"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ai/retrain/classifier",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Retrain CNN+RNN with custom traffic samples"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ai/retrain/nlp",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Retrain NLP phishing detector with custom URLs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/ai/status",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get status of all AI models"
+  },
+  {
+    "method": "GET",
+    "path": "/api/analytics",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Analytics placeholder for dashboard usage tracking"
+  },
+  {
+    "method": "GET",
+    "path": "/api/analytics/heatmap",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get hourly alert volume heatmap"
+  },
+  {
+    "method": "GET",
+    "path": "/api/analytics/metrics",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get operational metrics (MTTR, FP rate, SLA)"
+  },
+  {
+    "method": "GET",
+    "path": "/api/analytics/trends",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get daily trend data for charts"
+  },
+  {
+    "method": "GET",
+    "path": "/api/audit",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Query audit log entries"
+  },
+  {
+    "method": "GET",
+    "path": "/api/audit/compliance",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Generate compliance report"
+  },
+  {
+    "method": "GET",
+    "path": "/api/audit/evidence",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Generate audit evidence package"
+  },
+  {
+    "method": "GET",
+    "path": "/api/audit/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get audit statistics"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/2fa/backup-codes",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Regenerate backup codes"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/2fa/disable",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Disable 2FA"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/2fa/setup",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Initialize 2FA for current user"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/2fa/status",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Check 2FA status"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/2fa/verify",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Verify 2FA code and enable"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/keys",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List API keys for current user"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/keys",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Create an API key"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/auth/keys/{key_id}",
+    "has_path_params": true,
+    "path_params": [
+      "key_id"
+    ],
+    "summary": "Revoke an API key"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Authenticate and create session"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/logout",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Destroy session and clear cookie"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get current authenticated user"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/password",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Change password with policy enforcement"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/password/strength",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Check password strength"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/permissions",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List all role permissions"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/users",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List all users (admin only)"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/users",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Create a new user (admin only)"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auto-isolation/events",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get auto-isolation event history"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auto-isolation/rules",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List all auto-isolation rules"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auto-isolation/rules/{name}",
+    "has_path_params": true,
+    "path_params": [
+      "name"
+    ],
+    "summary": "Get a specific auto-isolation rule"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auto-isolation/rules/{name}/configure",
+    "has_path_params": true,
+    "path_params": [
+      "name"
+    ],
+    "summary": "Configure an auto-isolation rule"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auto-isolation/rules/{name}/disable",
+    "has_path_params": true,
+    "path_params": [
+      "name"
+    ],
+    "summary": "Disable an auto-isolation rule"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auto-isolation/rules/{name}/enable",
+    "has_path_params": true,
+    "path_params": [
+      "name"
+    ],
+    "summary": "Enable an auto-isolation rule"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auto-isolation/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get auto-isolation statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auto-isolation/status",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get auto-isolation engine status"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auto-isolation/whitelist",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get the auto-isolation whitelist"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auto-isolation/whitelist",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Add an IP to the auto-isolation whitelist"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auto-isolation/whitelist/remove",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Remove an IP from the whitelist"
+  },
+  {
+    "method": "GET",
+    "path": "/api/automation",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get automation engine metrics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/automation/trigger",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Run automation evaluation on current alerts"
+  },
+  {
+    "method": "GET",
+    "path": "/api/baseline",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get baseline SOC metrics"
+  },
+  {
+    "method": "POST",
+    "path": "/api/behavior/observe",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Record a network event for behavioral analysis"
+  },
+  {
+    "method": "GET",
+    "path": "/api/behavior/profile/{ip}",
+    "has_path_params": true,
+    "path_params": [
+      "ip"
+    ],
+    "summary": "Get specific device behavior profile"
+  },
+  {
+    "method": "GET",
+    "path": "/api/behavior/profiles",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get all device behavior profiles"
+  },
+  {
+    "method": "GET",
+    "path": "/api/behavior/signals",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get behavioral anomaly signals"
+  },
+  {
+    "method": "GET",
+    "path": "/api/behavior/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get behavioral analysis statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/behavior/top-offenders",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "IPs with most behavioral signals"
+  },
+  {
+    "method": "POST",
+    "path": "/api/capture/demo",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Start demo packet capture (synthetic traffic)"
+  },
+  {
+    "method": "GET",
+    "path": "/api/capture/feed",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get captured packets (live feed)"
+  },
+  {
+    "method": "GET",
+    "path": "/api/capture/packet/{packet_id}",
+    "has_path_params": true,
+    "path_params": [
+      "packet_id"
+    ],
+    "summary": "Get full packet details"
+  },
+  {
+    "method": "POST",
+    "path": "/api/capture/pcap",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Replay packets from a PCAP file"
+  },
+  {
+    "method": "GET",
+    "path": "/api/capture/rate-limit",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get current rate limit configuration and stats"
+  },
+  {
+    "method": "POST",
+    "path": "/api/capture/rate-limit",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Update rate limit configuration"
+  },
+  {
+    "method": "POST",
+    "path": "/api/capture/rate-limit/preset",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Apply a rate limit preset"
+  },
+  {
+    "method": "GET",
+    "path": "/api/capture/rate-limit/presets",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List rate limit preset configurations"
+  },
+  {
+    "method": "POST",
+    "path": "/api/capture/rate-limit/reset",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Reset rate limit statistics"
+  },
+  {
+    "method": "POST",
+    "path": "/api/capture/start",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Start real-time packet capture from network interface"
+  },
+  {
+    "method": "GET",
+    "path": "/api/capture/status",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Packet capture status and stats"
+  },
+  {
+    "method": "POST",
+    "path": "/api/capture/stop",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Stop packet capture"
+  },
+  {
+    "method": "POST",
+    "path": "/api/chat",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Ask the SOC chatbot a question"
+  },
+  {
+    "method": "GET",
+    "path": "/api/chat/suggestions",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get suggested chat queries"
+  },
+  {
+    "method": "GET",
+    "path": "/api/classify/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Deep learning classifier statistics"
+  },
+  {
+    "method": "POST",
+    "path": "/api/classify/traffic",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Classify a packet with CNN+RNN deep learning model"
+  },
+  {
+    "method": "GET",
+    "path": "/api/compliance/controls",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List compliance controls"
+  },
+  {
+    "method": "POST",
+    "path": "/api/compliance/controls/{control_id}/update",
+    "has_path_params": true,
+    "path_params": [
+      "control_id"
+    ],
+    "summary": "Update a compliance control status"
+  },
+  {
+    "method": "GET",
+    "path": "/api/compliance/export",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Export audit evidence"
+  },
+  {
+    "method": "GET",
+    "path": "/api/compliance/frameworks",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List available compliance frameworks"
+  },
+  {
+    "method": "GET",
+    "path": "/api/compliance/query",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Query audit log entries"
+  },
+  {
+    "method": "GET",
+    "path": "/api/compliance/report/{framework}",
+    "has_path_params": true,
+    "path_params": [
+      "framework"
+    ],
+    "summary": "Generate a compliance report"
+  },
+  {
+    "method": "GET",
+    "path": "/api/compliance/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get overall compliance statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/compliance/status",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get compliance framework status"
+  },
+  {
+    "method": "GET",
+    "path": "/api/compliance/summary",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get compliance summaries for all frameworks"
+  },
+  {
+    "method": "GET",
+    "path": "/api/compliance/verify",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Verify audit chain integrity"
+  },
+  {
+    "method": "GET",
+    "path": "/api/csrf-token",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get CSRF token for form submissions"
+  },
+  {
+    "method": "GET",
+    "path": "/api/dashboard/fragment/{name}",
+    "has_path_params": true,
+    "path_params": [
+      "name"
+    ],
+    "summary": "Lazy-load dashboard section"
+  },
+  {
+    "method": "GET",
+    "path": "/api/db/alert-stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get persistent alert statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/db/alerts",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Query persisted alerts with filtering and pagination"
+  },
+  {
+    "method": "GET",
+    "path": "/api/db/audit",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Query persisted audit log"
+  },
+  {
+    "method": "GET",
+    "path": "/api/db/export",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Export data as JSON"
+  },
+  {
+    "method": "GET",
+    "path": "/api/db/file-scans",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Query persisted file scan results"
+  },
+  {
+    "method": "GET",
+    "path": "/api/db/health",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Database health and row counts"
+  },
+  {
+    "method": "GET",
+    "path": "/api/db/incidents",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Query persisted incidents"
+  },
+  {
+    "method": "GET",
+    "path": "/api/db/queue-stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Message queue statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/db/traffic",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Query persisted traffic logs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/defense/events",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Recent defense action events"
+  },
+  {
+    "method": "POST",
+    "path": "/api/defense/inject-threat",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Inject test threat for demo"
+  },
+  {
+    "method": "POST",
+    "path": "/api/defense/mode",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Set defense mode"
+  },
+  {
+    "method": "POST",
+    "path": "/api/defense/start",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Start autonomous self-defense loop"
+  },
+  {
+    "method": "GET",
+    "path": "/api/defense/status",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Self-defense loop status"
+  },
+  {
+    "method": "POST",
+    "path": "/api/defense/stop",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Stop self-defense loop"
+  },
+  {
+    "method": "GET",
+    "path": "/api/defense/trends",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Threat trend history"
+  },
+  {
+    "method": "GET",
+    "path": "/api/drift/alerts",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get drift detection alerts"
+  },
+  {
+    "method": "POST",
+    "path": "/api/drift/check",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Force drift check now"
+  },
+  {
+    "method": "GET",
+    "path": "/api/drift/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Drift detector statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/drift/status",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Model drift detection status"
+  },
+  {
+    "method": "GET",
+    "path": "/api/evaluation",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get model evaluation metrics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/evaluation/report",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Generate evaluation report"
+  },
+  {
+    "method": "GET",
+    "path": "/api/evaluation/summary",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get full evaluation summary"
+  },
+  {
+    "method": "POST",
+    "path": "/api/feedback",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Submit analyst feedback"
+  },
+  {
+    "method": "GET",
+    "path": "/api/feedback-metrics",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get feedback accuracy metrics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/feedback/history",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get recent feedback records"
+  },
+  {
+    "method": "POST",
+    "path": "/api/feedback/standalone",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Record feedback without requiring prior triage"
+  },
+  {
+    "method": "GET",
+    "path": "/api/feeds",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List all threat intelligence feeds"
+  },
+  {
+    "method": "POST",
+    "path": "/api/feeds/configure",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Configure a threat feed with API key"
+  },
+  {
+    "method": "POST",
+    "path": "/api/feeds/query",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Query IOCs across all feeds"
+  },
+  {
+    "method": "POST",
+    "path": "/api/feeds/{feed_name}/sync",
+    "has_path_params": true,
+    "path_params": [
+      "feed_name"
+    ],
+    "summary": "Sync IOCs from a threat feed"
+  },
+  {
+    "method": "GET",
+    "path": "/api/filescan/extensions",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get list of file extensions that are auto-scanned"
+  },
+  {
+    "method": "GET",
+    "path": "/api/filescan/history",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get file scan history"
+  },
+  {
+    "method": "POST",
+    "path": "/api/filescan/scan",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Manually scan a file by URL or upload"
+  },
+  {
+    "method": "GET",
+    "path": "/api/filescan/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get file scanning statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/filescan/transfers",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get file transfers with sender/receiver IP tracking and risk scores"
+  },
+  {
+    "method": "GET",
+    "path": "/api/firewall/audit",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get firewall audit log"
+  },
+  {
+    "method": "POST",
+    "path": "/api/firewall/block",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Block an IP via firewall rules"
+  },
+  {
+    "method": "POST",
+    "path": "/api/firewall/quarantine",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Quarantine an IP via firewall rules"
+  },
+  {
+    "method": "POST",
+    "path": "/api/firewall/rollback",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Rollback last firewall rule"
+  },
+  {
+    "method": "GET",
+    "path": "/api/firewall/rules",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get active firewall rules"
+  },
+  {
+    "method": "GET",
+    "path": "/api/firewall/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get firewall statistics"
+  },
+  {
+    "method": "POST",
+    "path": "/api/firewall/unblock",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Remove firewall block for an IP"
+  },
+  {
+    "method": "GET",
+    "path": "/api/forensics/anomalies",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Detected anomaly windows"
+  },
+  {
+    "method": "POST",
+    "path": "/api/forensics/export/{trace_id}",
+    "has_path_params": true,
+    "path_params": [
+      "trace_id"
+    ],
+    "summary": "Export forensic evidence"
+  },
+  {
+    "method": "GET",
+    "path": "/api/forensics/report/{trace_id}",
+    "has_path_params": true,
+    "path_params": [
+      "trace_id"
+    ],
+    "summary": "Markdown forensic report"
+  },
+  {
+    "method": "GET",
+    "path": "/api/forensics/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Forensics engine statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/forensics/timeline",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Full forensic timeline"
+  },
+  {
+    "method": "GET",
+    "path": "/api/forensics/trace/{trace_id}",
+    "has_path_params": true,
+    "path_params": [
+      "trace_id"
+    ],
+    "summary": "Get specific forensic trace"
+  },
+  {
+    "method": "GET",
+    "path": "/api/forensics/traces",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Forensic connection traces"
+  },
+  {
+    "method": "GET",
+    "path": "/api/fp-reduction",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get false positive reduction metrics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/health",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Health check endpoint"
+  },
+  {
+    "method": "GET",
+    "path": "/api/heatmap/attacks",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Attack connection lines for map"
+  },
+  {
+    "method": "GET",
+    "path": "/api/heatmap/clusters",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Geographic threat clusters"
+  },
+  {
+    "method": "POST",
+    "path": "/api/heatmap/generate-demo",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Generate demo attack data for the threat map"
+  },
+  {
+    "method": "GET",
+    "path": "/api/heatmap/points",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Geographic threat map points"
+  },
+  {
+    "method": "GET",
+    "path": "/api/heatmap/summary",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Heatmap summary statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/heatmap/temporal",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Temporal threat heatmap grid"
+  },
+  {
+    "method": "GET",
+    "path": "/api/heatmap/timeline",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Live event timeline"
+  },
+  {
+    "method": "POST",
+    "path": "/api/hunt/custom",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Execute a custom hunting query"
+  },
+  {
+    "method": "POST",
+    "path": "/api/hunt/execute/{query_id}",
+    "has_path_params": true,
+    "path_params": [
+      "query_id"
+    ],
+    "summary": "Execute a hunting query"
+  },
+  {
+    "method": "GET",
+    "path": "/api/hunt/history",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get query execution history"
+  },
+  {
+    "method": "GET",
+    "path": "/api/hunt/queries",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List saved hunting queries"
+  },
+  {
+    "method": "POST",
+    "path": "/api/hunt/query",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Execute a threat hunting query"
+  },
+  {
+    "method": "GET",
+    "path": "/api/hunt/results",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get recent hunt results"
+  },
+  {
+    "method": "GET",
+    "path": "/api/hunt/saved",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get saved threat hunting queries"
+  },
+  {
+    "method": "POST",
+    "path": "/api/hunt/seed",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Seed event store with demo data"
+  },
+  {
+    "method": "GET",
+    "path": "/api/hunt/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get threat hunting statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/incident/active",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get all active incidents"
+  },
+  {
+    "method": "GET",
+    "path": "/api/incident/blocked-ips",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get all blocked IPs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/incident/history",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get incident history"
+  },
+  {
+    "method": "POST",
+    "path": "/api/incident/respond",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Respond to a detected threat"
+  },
+  {
+    "method": "GET",
+    "path": "/api/incident/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get incident responder statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/incident/{incident_id}",
+    "has_path_params": true,
+    "path_params": [
+      "incident_id"
+    ],
+    "summary": "Get specific incident details"
+  },
+  {
+    "method": "POST",
+    "path": "/api/incident/{incident_id}/close",
+    "has_path_params": true,
+    "path_params": [
+      "incident_id"
+    ],
+    "summary": "Close an incident"
+  },
+  {
+    "method": "GET",
+    "path": "/api/incidents",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List all incidents"
+  },
+  {
+    "method": "GET",
+    "path": "/api/incidents/active",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List active incidents"
+  },
+  {
+    "method": "GET",
+    "path": "/api/incidents/metrics",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Incident metrics and SLA status"
+  },
+  {
+    "method": "GET",
+    "path": "/api/incidents/playbooks/available",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List containment playbooks"
+  },
+  {
+    "method": "GET",
+    "path": "/api/incidents/sla/check",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Check SLA and auto-escalate"
+  },
+  {
+    "method": "GET",
+    "path": "/api/incidents/timeline",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get incident timeline with containment steps"
+  },
+  {
+    "method": "GET",
+    "path": "/api/incidents/{incident_id}",
+    "has_path_params": true,
+    "path_params": [
+      "incident_id"
+    ],
+    "summary": "Get incident details"
+  },
+  {
+    "method": "POST",
+    "path": "/api/incidents/{incident_id}/close",
+    "has_path_params": true,
+    "path_params": [
+      "incident_id"
+    ],
+    "summary": "Close an incident"
+  },
+  {
+    "method": "POST",
+    "path": "/api/incidents/{incident_id}/escalate",
+    "has_path_params": true,
+    "path_params": [
+      "incident_id"
+    ],
+    "summary": "Escalate an incident"
+  },
+  {
+    "method": "POST",
+    "path": "/api/incidents/{incident_id}/resolve",
+    "has_path_params": true,
+    "path_params": [
+      "incident_id"
+    ],
+    "summary": "Resolve an incident"
+  },
+  {
+    "method": "GET",
+    "path": "/api/incidents/{incident_id}/timeline",
+    "has_path_params": true,
+    "path_params": [
+      "incident_id"
+    ],
+    "summary": "Get detailed timeline for a single incident"
+  },
+  {
+    "method": "GET",
+    "path": "/api/ingest/formats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Supported log formats"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ingest/parse",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Parse network logs from Zeek/Suricata/CSV"
+  },
+  {
+    "method": "POST",
+    "path": "/api/ingest/sample",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Generate and parse sample logs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/integrations",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Check integration adapter health"
+  },
+  {
+    "method": "GET",
+    "path": "/api/integrations/config",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get all adapter configurations"
+  },
+  {
+    "method": "GET",
+    "path": "/api/integrations/config/history",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get config change history"
+  },
+  {
+    "method": "GET",
+    "path": "/api/integrations/config/status",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get adapter connection status"
+  },
+  {
+    "method": "POST",
+    "path": "/api/integrations/config/test-all",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Test all adapter connections"
+  },
+  {
+    "method": "GET",
+    "path": "/api/integrations/config/{adapter_name}",
+    "has_path_params": true,
+    "path_params": [
+      "adapter_name"
+    ],
+    "summary": "Get adapter config"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/integrations/config/{adapter_name}",
+    "has_path_params": true,
+    "path_params": [
+      "adapter_name"
+    ],
+    "summary": "Update adapter config"
+  },
+  {
+    "method": "POST",
+    "path": "/api/integrations/config/{adapter_name}/reset",
+    "has_path_params": true,
+    "path_params": [
+      "adapter_name"
+    ],
+    "summary": "Reset adapter to defaults"
+  },
+  {
+    "method": "POST",
+    "path": "/api/integrations/config/{adapter_name}/test",
+    "has_path_params": true,
+    "path_params": [
+      "adapter_name"
+    ],
+    "summary": "Test adapter connection"
+  },
+  {
+    "method": "GET",
+    "path": "/api/interfaces",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List all network interfaces with status"
+  },
+  {
+    "method": "GET",
+    "path": "/api/interfaces/bandwidth",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get real-time bandwidth per interface"
+  },
+  {
+    "method": "GET",
+    "path": "/api/interfaces/primary",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get the best interface for packet capture"
+  },
+  {
+    "method": "POST",
+    "path": "/api/interfaces/test/{interface_name}",
+    "has_path_params": true,
+    "path_params": [
+      "interface_name"
+    ],
+    "summary": "Test capture on a specific interface"
+  },
+  {
+    "method": "GET",
+    "path": "/api/isolate/blocked",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List all blocked/isolated IPs"
+  },
+  {
+    "method": "POST",
+    "path": "/api/isolate/ip",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Auto-isolate a malicious IP via firewall rules"
+  },
+  {
+    "method": "POST",
+    "path": "/api/isolate/quarantine",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Quarantine an endpoint device"
+  },
+  {
+    "method": "GET",
+    "path": "/api/killchain/campaigns",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get recent kill chain campaigns"
+  },
+  {
+    "method": "GET",
+    "path": "/api/killchain/mitre",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get MITRE ATT&CK techniques observed"
+  },
+  {
+    "method": "GET",
+    "path": "/api/killchain/paths",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get attack paths through kill chain"
+  },
+  {
+    "method": "POST",
+    "path": "/api/killchain/run",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Run a full kill chain attack campaign"
+  },
+  {
+    "method": "GET",
+    "path": "/api/killchain/stages",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get kill chain stage summary"
+  },
+  {
+    "method": "GET",
+    "path": "/api/killchain/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get kill chain simulator statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/killchain/timeline",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get attack timeline"
+  },
+  {
+    "method": "GET",
+    "path": "/api/lateral-movement/alerts",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get lateral movement alerts"
+  },
+  {
+    "method": "GET",
+    "path": "/api/lateral-movement/hosts",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get host profiles with lateral movement indicators"
+  },
+  {
+    "method": "GET",
+    "path": "/api/lateral-movement/matrix",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get connection matrix for visualization"
+  },
+  {
+    "method": "GET",
+    "path": "/api/lateral-movement/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get lateral movement detection statistics"
+  },
+  {
+    "method": "POST",
+    "path": "/api/learning/batch",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Add multiple training samples"
+  },
+  {
+    "method": "GET",
+    "path": "/api/learning/drift",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Check for model drift"
+  },
+  {
+    "method": "GET",
+    "path": "/api/learning/features",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get feature importance"
+  },
+  {
+    "method": "GET",
+    "path": "/api/learning/performance",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get current model performance"
+  },
+  {
+    "method": "POST",
+    "path": "/api/learning/predict",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Log a prediction for drift detection"
+  },
+  {
+    "method": "POST",
+    "path": "/api/learning/retrain",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Trigger model retrain"
+  },
+  {
+    "method": "POST",
+    "path": "/api/learning/sample",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Add a labeled training sample"
+  },
+  {
+    "method": "GET",
+    "path": "/api/learning/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get adaptive learning statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/learning/versions",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get model version history"
+  },
+  {
+    "method": "GET",
+    "path": "/api/model-monitor/all-timeseries/{model_name}",
+    "has_path_params": true,
+    "path_params": [
+      "model_name"
+    ],
+    "summary": "All metrics time-series for a model"
+  },
+  {
+    "method": "GET",
+    "path": "/api/model-monitor/confusion/{model_name}",
+    "has_path_params": true,
+    "path_params": [
+      "model_name"
+    ],
+    "summary": "Get confusion matrix"
+  },
+  {
+    "method": "GET",
+    "path": "/api/model-monitor/drift",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get drift alerts"
+  },
+  {
+    "method": "GET",
+    "path": "/api/model-monitor/metrics",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get all model performance metrics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/model-monitor/model/{model_name}",
+    "has_path_params": true,
+    "path_params": [
+      "model_name"
+    ],
+    "summary": "Get single model metrics"
+  },
+  {
+    "method": "POST",
+    "path": "/api/model-monitor/reset",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Reset all model metrics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/model-monitor/summary",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get ensemble performance summary"
+  },
+  {
+    "method": "GET",
+    "path": "/api/model-monitor/timeseries/{model_name}",
+    "has_path_params": true,
+    "path_params": [
+      "model_name"
+    ],
+    "summary": "Get model time-series data"
+  },
+  {
+    "method": "GET",
+    "path": "/api/monitoring/grafana/dashboards",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List available Grafana dashboards"
+  },
+  {
+    "method": "GET",
+    "path": "/api/monitoring/grafana/provisioning",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Generate Grafana datasource provisioning"
+  },
+  {
+    "method": "GET",
+    "path": "/api/monitoring/health/deep",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Deep health check with subsystem status"
+  },
+  {
+    "method": "GET",
+    "path": "/api/monitoring/metrics",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Prometheus metrics endpoint"
+  },
+  {
+    "method": "GET",
+    "path": "/api/monitoring/summary",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Monitoring summary for dashboard"
+  },
+  {
+    "method": "POST",
+    "path": "/api/network/activity",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Record a network activity event"
+  },
+  {
+    "method": "GET",
+    "path": "/api/network/activity/global",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get global network activity"
+  },
+  {
+    "method": "POST",
+    "path": "/api/network/alert/{alert_id}/acknowledge",
+    "has_path_params": true,
+    "path_params": [
+      "alert_id"
+    ],
+    "summary": "Acknowledge a network alert"
+  },
+  {
+    "method": "GET",
+    "path": "/api/network/alerts",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get network alerts"
+  },
+  {
+    "method": "GET",
+    "path": "/api/network/blocked-ips",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List blocked IPs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/network/classify",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Classify a sample packet"
+  },
+  {
+    "method": "POST",
+    "path": "/api/network/demo",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Generate demo network traffic for testing"
+  },
+  {
+    "method": "POST",
+    "path": "/api/network/device/add",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Add a device to monitor"
+  },
+  {
+    "method": "GET",
+    "path": "/api/network/device/{ip}",
+    "has_path_params": true,
+    "path_params": [
+      "ip"
+    ],
+    "summary": "Get specific device details"
+  },
+  {
+    "method": "POST",
+    "path": "/api/network/device/{ip}/block",
+    "has_path_params": true,
+    "path_params": [
+      "ip"
+    ],
+    "summary": "Block a device"
+  },
+  {
+    "method": "POST",
+    "path": "/api/network/device/{ip}/quarantine",
+    "has_path_params": true,
+    "path_params": [
+      "ip"
+    ],
+    "summary": "Quarantine a device"
+  },
+  {
+    "method": "POST",
+    "path": "/api/network/device/{ip}/unblock",
+    "has_path_params": true,
+    "path_params": [
+      "ip"
+    ],
+    "summary": "Unblock a device"
+  },
+  {
+    "method": "GET",
+    "path": "/api/network/devices",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get all discovered devices"
+  },
+  {
+    "method": "GET",
+    "path": "/api/network/feed",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get live packet feed"
+  },
+  {
+    "method": "GET",
+    "path": "/api/network/flows",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get top traffic flows"
+  },
+  {
+    "method": "GET",
+    "path": "/api/network/map",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get network topology map"
+  },
+  {
+    "method": "GET",
+    "path": "/api/network/overview",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Comprehensive network status"
+  },
+  {
+    "method": "GET",
+    "path": "/api/network/position",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Detect admin PC position in network topology"
+  },
+  {
+    "method": "GET",
+    "path": "/api/network/responses",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Response action history"
+  },
+  {
+    "method": "POST",
+    "path": "/api/network/rollback/{event_id}",
+    "has_path_params": true,
+    "path_params": [
+      "event_id"
+    ],
+    "summary": "Rollback a response action"
+  },
+  {
+    "method": "POST",
+    "path": "/api/network/scan/now",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Perform immediate network scan"
+  },
+  {
+    "method": "POST",
+    "path": "/api/network/scan/start",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Start continuous network scanning"
+  },
+  {
+    "method": "POST",
+    "path": "/api/network/scan/stop",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Stop network scanning"
+  },
+  {
+    "method": "POST",
+    "path": "/api/network/start",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Start real-time packet capture"
+  },
+  {
+    "method": "GET",
+    "path": "/api/network/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get network monitoring statistics"
+  },
+  {
+    "method": "POST",
+    "path": "/api/network/stop",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Stop packet capture"
+  },
+  {
+    "method": "GET",
+    "path": "/api/notifications",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get notifications"
+  },
+  {
+    "method": "POST",
+    "path": "/api/notifications/clear",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Clear all notifications"
+  },
+  {
+    "method": "POST",
+    "path": "/api/notifications/read",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Mark notifications as read"
+  },
+  {
+    "method": "GET",
+    "path": "/api/onboarding/status",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get onboarding wizard status for all steps"
+  },
+  {
+    "method": "POST",
+    "path": "/api/onboarding/test-capture",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Run capture test for onboarding wizard"
+  },
+  {
+    "method": "POST",
+    "path": "/api/phishing/analyze",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Analyze a URL for phishing using NLP"
+  },
+  {
+    "method": "POST",
+    "path": "/api/phishing/analyze-dns",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Analyze DNS query for DGA/typosquatting"
+  },
+  {
+    "method": "POST",
+    "path": "/api/phishing/analyze-email",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Analyze email for phishing"
+  },
+  {
+    "method": "POST",
+    "path": "/api/phishing/analyze-url",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Analyze a URL for phishing"
+  },
+  {
+    "method": "POST",
+    "path": "/api/phishing/batch",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Batch-analyze multiple URLs for phishing"
+  },
+  {
+    "method": "GET",
+    "path": "/api/phishing/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Phishing detection statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pipeline/blocked",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List blocked IPs"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pipeline/e2e-test",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Run end-to-end pipeline test with all layers"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pipeline/events",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Recent pipeline events"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pipeline/inject",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Inject packets into the pipeline"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pipeline/responses",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Response action log"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pipeline/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Attack pipeline statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pipeline/threats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Threat summary by type and source"
+  },
+  {
+    "method": "GET",
+    "path": "/api/playbooks",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List all playbooks"
+  },
+  {
+    "method": "GET",
+    "path": "/api/playbooks/executions",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get recent playbook executions"
+  },
+  {
+    "method": "GET",
+    "path": "/api/playbooks/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get playbook engine statistics"
+  },
+  {
+    "method": "POST",
+    "path": "/api/playbooks/{playbook_id}/execute",
+    "has_path_params": true,
+    "path_params": [
+      "playbook_id"
+    ],
+    "summary": "Execute a playbook"
+  },
+  {
+    "method": "POST",
+    "path": "/api/power/feed/add",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Add a new IOC"
+  },
+  {
+    "method": "GET",
+    "path": "/api/power/feed/iocs",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List all IOCs"
+  },
+  {
+    "method": "POST",
+    "path": "/api/power/feed/lookup",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Look up an IOC"
+  },
+  {
+    "method": "GET",
+    "path": "/api/power/feed/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get live feed statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/power/forensics/analyses",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List all analyses"
+  },
+  {
+    "method": "POST",
+    "path": "/api/power/forensics/analyze",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Start forensic analysis"
+  },
+  {
+    "method": "POST",
+    "path": "/api/power/forensics/collect",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Collect forensic evidence"
+  },
+  {
+    "method": "GET",
+    "path": "/api/power/forensics/evidence",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List all evidence"
+  },
+  {
+    "method": "GET",
+    "path": "/api/power/forensics/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get forensics statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/power/incidents",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List all incidents"
+  },
+  {
+    "method": "POST",
+    "path": "/api/power/incidents/create",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Create a new incident"
+  },
+  {
+    "method": "GET",
+    "path": "/api/power/incidents/sla",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get SLA status"
+  },
+  {
+    "method": "GET",
+    "path": "/api/power/incidents/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get incident statistics"
+  },
+  {
+    "method": "POST",
+    "path": "/api/power/incidents/{incident_id}/status",
+    "has_path_params": true,
+    "path_params": [
+      "incident_id"
+    ],
+    "summary": "Update incident status"
+  },
+  {
+    "method": "GET",
+    "path": "/api/report",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Generate AI incident report"
+  },
+  {
+    "method": "GET",
+    "path": "/api/report/ai",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Generate AI incident report"
+  },
+  {
+    "method": "POST",
+    "path": "/api/reports",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Generate an incident report"
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List generated reports"
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/executive/summary",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Generate executive summary"
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/{report_id}",
+    "has_path_params": true,
+    "path_params": [
+      "report_id"
+    ],
+    "summary": "Get a specific report"
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/{report_id}/markdown",
+    "has_path_params": true,
+    "path_params": [
+      "report_id"
+    ],
+    "summary": "Get report as Markdown"
+  },
+  {
+    "method": "POST",
+    "path": "/api/response/block-ip",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Block a specific IP via OS firewall"
+  },
+  {
+    "method": "POST",
+    "path": "/api/response/enable-firewall",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Enable real OS firewall execution"
+  },
+  {
+    "method": "GET",
+    "path": "/api/response/firewall-audit",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get OS firewall audit log"
+  },
+  {
+    "method": "GET",
+    "path": "/api/response/firewall-status",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get real OS firewall integration status"
+  },
+  {
+    "method": "POST",
+    "path": "/api/response/isolate-ip",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Fully isolate a device from network"
+  },
+  {
+    "method": "POST",
+    "path": "/api/response/quarantine-ip",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Quarantine a device via OS firewall"
+  },
+  {
+    "method": "POST",
+    "path": "/api/response/unblock-ip",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Remove all firewall blocks for an IP"
+  },
+  {
+    "method": "POST",
+    "path": "/api/scanner/scan",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Scan a file for malware"
+  },
+  {
+    "method": "GET",
+    "path": "/api/scanner/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get file scanner statistics"
+  },
+  {
+    "method": "POST",
+    "path": "/api/scheduler/configure",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Configure a report schedule"
+  },
+  {
+    "method": "POST",
+    "path": "/api/scheduler/email",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Configure email SMTP settings"
+  },
+  {
+    "method": "POST",
+    "path": "/api/scheduler/recipients",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Add a recipient to a report schedule"
+  },
+  {
+    "method": "POST",
+    "path": "/api/scheduler/recipients/remove",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Remove a recipient"
+  },
+  {
+    "method": "POST",
+    "path": "/api/scheduler/run/{report_type}",
+    "has_path_params": true,
+    "path_params": [
+      "report_type"
+    ],
+    "summary": "Manually trigger a scheduled report now"
+  },
+  {
+    "method": "GET",
+    "path": "/api/scheduler/schedule/{report_type}",
+    "has_path_params": true,
+    "path_params": [
+      "report_type"
+    ],
+    "summary": "Get a specific schedule"
+  },
+  {
+    "method": "GET",
+    "path": "/api/scheduler/schedules",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List all report schedules"
+  },
+  {
+    "method": "POST",
+    "path": "/api/scheduler/start",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Start the report scheduler"
+  },
+  {
+    "method": "GET",
+    "path": "/api/scheduler/status",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get report scheduler status"
+  },
+  {
+    "method": "POST",
+    "path": "/api/scheduler/stop",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Stop the report scheduler"
+  },
+  {
+    "method": "GET",
+    "path": "/api/scorer",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get adaptive scorer stats"
+  },
+  {
+    "method": "POST",
+    "path": "/api/search",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Full-text search across all data"
+  },
+  {
+    "method": "GET",
+    "path": "/api/search/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Search engine statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/security/dashboard",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Security overview dashboard"
+  },
+  {
+    "method": "GET",
+    "path": "/api/security/events",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get security events"
+  },
+  {
+    "method": "GET",
+    "path": "/api/security/ip-blacklist",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get IP blacklist stats"
+  },
+  {
+    "method": "POST",
+    "path": "/api/security/ip-blacklist",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Blacklist an IP"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/security/ip-blacklist/{ip_address}",
+    "has_path_params": true,
+    "path_params": [
+      "ip_address"
+    ],
+    "summary": "Remove IP from blacklist"
+  },
+  {
+    "method": "GET",
+    "path": "/api/sensor/config",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get sensor configuration"
+  },
+  {
+    "method": "GET",
+    "path": "/api/sensor/feed",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get recent sensor packets"
+  },
+  {
+    "method": "GET",
+    "path": "/api/sensor/files",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get detected file transfers"
+  },
+  {
+    "method": "GET",
+    "path": "/api/sensor/flows",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get captured network flows"
+  },
+  {
+    "method": "POST",
+    "path": "/api/sensor/process",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Process a packet through the inline sensor"
+  },
+  {
+    "method": "GET",
+    "path": "/api/sensor/protocols",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get protocol distribution"
+  },
+  {
+    "method": "POST",
+    "path": "/api/sensor/start",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Start network sensor (suricata/zeek/scapy/demo)"
+  },
+  {
+    "method": "GET",
+    "path": "/api/sensor/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get sensor statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/sensor/status",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get sensor status and stats"
+  },
+  {
+    "method": "POST",
+    "path": "/api/sensor/stop",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Stop network sensor"
+  },
+  {
+    "method": "GET",
+    "path": "/api/sessions",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get active sessions"
+  },
+  {
+    "method": "GET",
+    "path": "/api/sessions/me",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get current session info"
+  },
+  {
+    "method": "POST",
+    "path": "/api/simulation/run",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Run a simulated attack scenario"
+  },
+  {
+    "method": "GET",
+    "path": "/api/simulation/scenarios",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List available attack scenarios"
+  },
+  {
+    "method": "GET",
+    "path": "/api/simulator/overview",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Full self-defense overview"
+  },
+  {
+    "method": "POST",
+    "path": "/api/simulator/run",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Run a realistic attack campaign"
+  },
+  {
+    "method": "GET",
+    "path": "/api/simulator/scenarios",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List available attack scenarios"
+  },
+  {
+    "method": "GET",
+    "path": "/api/soar",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get SOAR orchestration stats"
+  },
+  {
+    "method": "GET",
+    "path": "/api/soar/executions",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get recent playbook executions"
+  },
+  {
+    "method": "GET",
+    "path": "/api/soar/playbooks",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List all automation playbooks"
+  },
+  {
+    "method": "GET",
+    "path": "/api/soar/playbooks/{playbook_id}",
+    "has_path_params": true,
+    "path_params": [
+      "playbook_id"
+    ],
+    "summary": "Get a specific playbook"
+  },
+  {
+    "method": "POST",
+    "path": "/api/soar/playbooks/{playbook_id}/execute",
+    "has_path_params": true,
+    "path_params": [
+      "playbook_id"
+    ],
+    "summary": "Manually trigger a playbook"
+  },
+  {
+    "method": "POST",
+    "path": "/api/soar/playbooks/{playbook_id}/toggle",
+    "has_path_params": true,
+    "path_params": [
+      "playbook_id"
+    ],
+    "summary": "Enable/disable a playbook"
+  },
+  {
+    "method": "POST",
+    "path": "/api/soar/process",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Process an event through all playbooks"
+  },
+  {
+    "method": "GET",
+    "path": "/api/soar/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "SOAR engine statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/soc-reports/compare",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Compare two most recent reports and show deltas"
+  },
+  {
+    "method": "POST",
+    "path": "/api/soc-reports/compare",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Compare two specific reports by ID"
+  },
+  {
+    "method": "GET",
+    "path": "/api/soc-reports/compare/html",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Compare two reports and return HTML"
+  },
+  {
+    "method": "POST",
+    "path": "/api/soc-reports/generate",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Generate a comprehensive SOC status report"
+  },
+  {
+    "method": "GET",
+    "path": "/api/soc-reports/generate",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Quick generate a SOC report via GET"
+  },
+  {
+    "method": "GET",
+    "path": "/api/soc-reports/history",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List previously generated SOC reports"
+  },
+  {
+    "method": "GET",
+    "path": "/api/soc-reports/html",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Generate and return a SOC report as HTML"
+  },
+  {
+    "method": "GET",
+    "path": "/api/soc-reports/pdf/quick",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Generate and download a quick PDF report"
+  },
+  {
+    "method": "GET",
+    "path": "/api/soc-reports/{report_id}",
+    "has_path_params": true,
+    "path_params": [
+      "report_id"
+    ],
+    "summary": "Get a specific SOC report by ID"
+  },
+  {
+    "method": "GET",
+    "path": "/api/soc-reports/{report_id}/html",
+    "has_path_params": true,
+    "path_params": [
+      "report_id"
+    ],
+    "summary": "Get a specific SOC report as HTML"
+  },
+  {
+    "method": "GET",
+    "path": "/api/soc-reports/{report_id}/pdf",
+    "has_path_params": true,
+    "path_params": [
+      "report_id"
+    ],
+    "summary": "Download a specific SOC report as PDF"
+  },
+  {
+    "method": "GET",
+    "path": "/api/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get triage statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/system/commands",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get available commands for command palette"
+  },
+  {
+    "method": "GET",
+    "path": "/api/system/health",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Detailed system health check"
+  },
+  {
+    "method": "GET",
+    "path": "/api/system/info",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get system information"
+  },
+  {
+    "method": "GET",
+    "path": "/api/system/metrics",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Real-time system metrics (CPU, memory, disk, network)"
+  },
+  {
+    "method": "GET",
+    "path": "/api/system/shortcuts",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get keyboard shortcuts"
+  },
+  {
+    "method": "GET",
+    "path": "/api/system/theme",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get user theme preference"
+  },
+  {
+    "method": "POST",
+    "path": "/api/system/theme",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Set user theme preference"
+  },
+  {
+    "method": "GET",
+    "path": "/api/threat-intel/actors",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List known threat actors"
+  },
+  {
+    "method": "POST",
+    "path": "/api/threat-intel/clear-cache",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Clear the enrichment cache"
+  },
+  {
+    "method": "POST",
+    "path": "/api/threat-intel/configure",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Configure a threat intel API key"
+  },
+  {
+    "method": "POST",
+    "path": "/api/threat-intel/enrich",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Enrich an indicator with threat context"
+  },
+  {
+    "method": "GET",
+    "path": "/api/threat-intel/enrich-domain/{domain}",
+    "has_path_params": true,
+    "path_params": [
+      "domain"
+    ],
+    "summary": "Enrich a domain"
+  },
+  {
+    "method": "GET",
+    "path": "/api/threat-intel/enrich-ip/{ip}",
+    "has_path_params": true,
+    "path_params": [
+      "ip"
+    ],
+    "summary": "Enrich an IP address"
+  },
+  {
+    "method": "POST",
+    "path": "/api/threat-intel/enrich-packet",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Enrich a packet with full threat intel"
+  },
+  {
+    "method": "GET",
+    "path": "/api/threat-intel/feeds",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List threat intelligence feeds"
+  },
+  {
+    "method": "POST",
+    "path": "/api/threat-intel/import",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Bulk import IOCs"
+  },
+  {
+    "method": "POST",
+    "path": "/api/threat-intel/iocs",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Add an IOC to the database"
+  },
+  {
+    "method": "GET",
+    "path": "/api/threat-intel/iocs",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List IOCs with filtering"
+  },
+  {
+    "method": "POST",
+    "path": "/api/threat-intel/lookup",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Look up a value in threat intelligence"
+  },
+  {
+    "method": "GET",
+    "path": "/api/threat-intel/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get threat intelligence statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/time-savings",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get analyst time savings metrics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/training/history",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Training run history"
+  },
+  {
+    "method": "GET",
+    "path": "/api/training/status",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Model training status"
+  },
+  {
+    "method": "POST",
+    "path": "/api/training/trigger",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Trigger a model training run"
+  },
+  {
+    "method": "POST",
+    "path": "/api/triage",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Submit alerts for triage"
+  },
+  {
+    "method": "POST",
+    "path": "/api/triage-10k",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Generate and triage 10,000 alerts"
+  },
+  {
+    "method": "POST",
+    "path": "/api/triage-dataset",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Ingest and triage a public SOC dataset"
+  },
+  {
+    "method": "GET",
+    "path": "/api/trust",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get trust score and analyst agreement metrics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/trust/audit-log",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get explanation audit log"
+  },
+  {
+    "method": "GET",
+    "path": "/api/trust/how-it-works",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get explainability pipeline documentation"
+  },
+  {
+    "method": "GET",
+    "path": "/api/watchdog/activity",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get global activity feed"
+  },
+  {
+    "method": "POST",
+    "path": "/api/watchdog/alert/{alert_id}/ack",
+    "has_path_params": true,
+    "path_params": [
+      "alert_id"
+    ],
+    "summary": "Acknowledge an alert"
+  },
+  {
+    "method": "GET",
+    "path": "/api/watchdog/alerts",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get watchdog alerts"
+  },
+  {
+    "method": "GET",
+    "path": "/api/watchdog/blocked",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get all blocked IPs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/watchdog/device/{ip}",
+    "has_path_params": true,
+    "path_params": [
+      "ip"
+    ],
+    "summary": "Get specific device details"
+  },
+  {
+    "method": "POST",
+    "path": "/api/watchdog/device/{ip}/block",
+    "has_path_params": true,
+    "path_params": [
+      "ip"
+    ],
+    "summary": "Block a device from the network"
+  },
+  {
+    "method": "POST",
+    "path": "/api/watchdog/device/{ip}/quarantine",
+    "has_path_params": true,
+    "path_params": [
+      "ip"
+    ],
+    "summary": "Quarantine a device"
+  },
+  {
+    "method": "POST",
+    "path": "/api/watchdog/device/{ip}/unblock",
+    "has_path_params": true,
+    "path_params": [
+      "ip"
+    ],
+    "summary": "Unblock a device"
+  },
+  {
+    "method": "GET",
+    "path": "/api/watchdog/devices",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get all discovered devices"
+  },
+  {
+    "method": "GET",
+    "path": "/api/watchdog/flows",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get top traffic flows (sender -> receiver)"
+  },
+  {
+    "method": "GET",
+    "path": "/api/watchdog/map",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get live network topology map"
+  },
+  {
+    "method": "GET",
+    "path": "/api/watchdog/packets",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get recent captured packets"
+  },
+  {
+    "method": "POST",
+    "path": "/api/watchdog/start",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Start the network watchdog"
+  },
+  {
+    "method": "GET",
+    "path": "/api/watchdog/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get watchdog real-time statistics"
+  },
+  {
+    "method": "POST",
+    "path": "/api/watchdog/stop",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Stop the network watchdog"
+  },
+  {
+    "method": "GET",
+    "path": "/api/watcher/events",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Events from log watchers"
+  },
+  {
+    "method": "POST",
+    "path": "/api/watcher/generic",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Watch a generic JSON/CSV log file"
+  },
+  {
+    "method": "GET",
+    "path": "/api/watcher/status",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Log watcher status"
+  },
+  {
+    "method": "POST",
+    "path": "/api/watcher/stop",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Stop all log watchers"
+  },
+  {
+    "method": "POST",
+    "path": "/api/watcher/suricata",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Watch Suricata eve.json in real-time"
+  },
+  {
+    "method": "POST",
+    "path": "/api/watcher/zeek",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Watch Zeek log file in real-time"
+  },
+  {
+    "method": "GET",
+    "path": "/api/webhooks",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List all webhook configurations"
+  },
+  {
+    "method": "POST",
+    "path": "/api/webhooks",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Create a new webhook"
+  },
+  {
+    "method": "GET",
+    "path": "/api/webhooks/deliveries",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get webhook delivery log"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/webhooks/{webhook_id}",
+    "has_path_params": true,
+    "path_params": [
+      "webhook_id"
+    ],
+    "summary": "Update a webhook"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/webhooks/{webhook_id}",
+    "has_path_params": true,
+    "path_params": [
+      "webhook_id"
+    ],
+    "summary": "Delete a webhook"
+  },
+  {
+    "method": "POST",
+    "path": "/api/webhooks/{webhook_id}/disable",
+    "has_path_params": true,
+    "path_params": [
+      "webhook_id"
+    ],
+    "summary": "Disable a webhook"
+  },
+  {
+    "method": "POST",
+    "path": "/api/webhooks/{webhook_id}/enable",
+    "has_path_params": true,
+    "path_params": [
+      "webhook_id"
+    ],
+    "summary": "Enable a webhook"
+  },
+  {
+    "method": "POST",
+    "path": "/api/webhooks/{webhook_id}/test",
+    "has_path_params": true,
+    "path_params": [
+      "webhook_id"
+    ],
+    "summary": "Test a webhook"
+  },
+  {
+    "method": "GET",
+    "path": "/api/widgets",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get all dashboard widgets"
+  },
+  {
+    "method": "POST",
+    "path": "/api/widgets",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Create a new dashboard widget"
+  },
+  {
+    "method": "GET",
+    "path": "/api/widgets/presets",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Get available widget presets"
+  },
+  {
+    "method": "GET",
+    "path": "/api/widgets/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Widget manager statistics"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/widgets/{widget_id}",
+    "has_path_params": true,
+    "path_params": [
+      "widget_id"
+    ],
+    "summary": "Update a widget"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/widgets/{widget_id}",
+    "has_path_params": true,
+    "path_params": [
+      "widget_id"
+    ],
+    "summary": "Delete a widget"
+  },
+  {
+    "method": "GET",
+    "path": "/api/workflows",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List all workflow playbooks"
+  },
+  {
+    "method": "GET",
+    "path": "/api/workflows/executions",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "List workflow executions"
+  },
+  {
+    "method": "GET",
+    "path": "/api/workflows/match",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Find matching workflow for severity/category"
+  },
+  {
+    "method": "GET",
+    "path": "/api/workflows/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Workflow engine statistics"
+  },
+  {
+    "method": "POST",
+    "path": "/api/workflows/trigger",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Trigger a workflow for an incident"
+  },
+  {
+    "method": "GET",
+    "path": "/api/ws/stats",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "WebSocket connection stats"
+  },
+  {
+    "method": "GET",
+    "path": "/login",
+    "has_path_params": false,
+    "path_params": [],
+    "summary": "Login page"
+  },
+  {
+    "method": "GET",
+    "path": "/static/{file_path}",
+    "has_path_params": true,
+    "path_params": [
+      "file_path"
+    ],
+    "summary": "Serve static assets"
+  }
+]

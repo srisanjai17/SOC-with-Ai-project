@@ -1,0 +1,96 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Database
+*.db
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Logs
+*.log
+logs/
+
+# Model artifacts
+*.pkl
+*.joblib
+*.h5
+*.pt
+models/trained/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Runtime data
+data/
+feedback.jsonl
+
+# Docker secrets (NEVER commit these)
+secrets/*
+!secrets/.gitkeep
+!secrets/.gitignore
+
+# Local scratch (preview logs, generated dumps)
+.freebuff/
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+tests/endpoint_report.json
+
+# Bundler tooling
+node_modules/
+.next/
+
+# Backups and scratch files
+*.bak
+*.orig
+*.tmp
+
+# Build
+dist/
+build/
+*.whl
+
+# Nested checkouts (never commit a second copy of the repo)
+SOC-with-Ai-project/
+SOC-with-AI/

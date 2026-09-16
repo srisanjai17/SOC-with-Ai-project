@@ -1,0 +1,171 @@
+ <!-- Real-Time Threat Map -->
+ <div class="section-title" style="margin-top:1.2rem;display:flex;align-items:center;gap:0.5rem">
+ <span>LIVE THREAT MAP</span>
+ <span id="map-live" style="font-size:0.55rem;background:var(--success);color:#000;padding:1px 6px;border-radius:8px;display:none">LIVE</span>
+ <span id="map-intel-count" style="font-size:0.55rem;background:var(--danger);color:#fff;padding:1px 6px;border-radius:8px;display:none">0 IOCs</span>
+ </div>
+ <div class="threat-map-container" id="threat-map-container">
+ <svg id="threat-map" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <radialGradient id="glow-red" cx="50%" cy="50%" r="50%">
+ <stop offset="0%" stop-color="#ff4444" stop-opacity="0.8"/>
+ <stop offset="100%" stop-color="#ff4444" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="glow-orange" cx="50%" cy="50%" r="50%">
+ <stop offset="0%" stop-color="#ff8800" stop-opacity="0.7"/>
+ <stop offset="100%" stop-color="#ff8800" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="glow-yellow" cx="50%" cy="50%" r="50%">
+ <stop offset="0%" stop-color="#eab308" stop-opacity="0.6"/>
+ <stop offset="100%" stop-color="#eab308" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="glow-purple" cx="50%" cy="50%" r="50%">
+ <stop offset="0%" stop-color="#a855f7" stop-opacity="0.6"/>
+ <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+ </radialGradient>
+ <filter id="attack-glow">
+ <feGaussianBlur stdDeviation="2" result="blur"/>
+ <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+ </filter>
+ <filter id="attack-glow-strong">
+ <feGaussianBlur stdDeviation="4" result="blur"/>
+ <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+ </filter>
+ <linearGradient id="attack-line-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+ <stop offset="0%" stop-color="#ff4444" stop-opacity="0.1"/>
+ <stop offset="50%" stop-color="#ff4444" stop-opacity="0.9"/>
+ <stop offset="100%" stop-color="#ff8800" stop-opacity="0.1"/>
+ </linearGradient>
+ <linearGradient id="severity-critical" x1="0%" y1="0%" x2="100%" y2="0%">
+ <stop offset="0%" stop-color="#dc2626" stop-opacity="0.2"/>
+ <stop offset="50%" stop-color="#ef4444" stop-opacity="0.9"/>
+ <stop offset="100%" stop-color="#dc2626" stop-opacity="0.2"/>
+ </linearGradient>
+ <linearGradient id="severity-high" x1="0%" y1="0%" x2="100%" y2="0%">
+ <stop offset="0%" stop-color="#f97316" stop-opacity="0.2"/>
+ <stop offset="50%" stop-color="#fb923c" stop-opacity="0.9"/>
+ <stop offset="100%" stop-color="#f97316" stop-opacity="0.2"/>
+ </linearGradient>
+ <linearGradient id="severity-medium" x1="0%" y1="0%" x2="100%" y2="0%">
+ <stop offset="0%" stop-color="#eab308" stop-opacity="0.2"/>
+ <stop offset="50%" stop-color="#facc15" stop-opacity="0.9"/>
+ <stop offset="100%" stop-color="#eab308" stop-opacity="0.2"/>
+ </linearGradient>
+ </defs>
+ <!-- World map detailed outlines -->
+ <g id="map-continents" fill="rgba(30,45,65,0.4)" stroke="#3a4a5c" stroke-width="0.8" opacity="0.7">
+ <!-- North America -->
+ <path d="M80,100 L100,85 L130,78 L160,75 L190,80 L220,85 L240,95 L255,105 L265,120 L270,140 L268,155 L260,168 L248,178 L235,185 L220,190 L205,195 L190,198 L175,195 L162,188 L150,178 L140,165 L132,150 L128,135 L130,120 L135,110 L145,102 L155,96 L168,92 L180,90 L195,92 L210,98 L225,108 L238,120 L245,135 L248,150 L245,162 L238,172 L225,178 L212,180 L198,178 L185,172 L175,162 L168,150 L165,138 L168,125 L175,115 L185,108 L198,105 L212,108 L225,115 L235,125 L240,138 L238,150 L230,160 L218,165 L205,162 L195,155 L188,145 L185,132 L188,120 L195,112 Z"/>
+ <!-- Central America -->
+ <path d="M165,195 L172,200 L178,208 L182,218 L185,228 L180,235 L175,230 L170,222 L166,212 L163,202 Z"/>
+ <!-- South America -->
+ <path d="M200,235 L215,232 L228,238 L238,250 L245,265 L250,285 L252,305 L250,325 L245,345 L238,358 L228,365 L218,368 L208,362 L200,350 L195,335 L192,315 L193,295 L196,275 L198,255 Z"/>
+ <!-- Europe -->
+ <path d="M430,82 L445,78 L460,75 L478,78 L495,85 L508,92 L515,102 L512,115 L505,125 L495,132 L482,135 L468,132 L455,125 L445,118 L438,108 L435,98 L432,90 Z"/>
+ <!-- UK/Ireland -->
+ <path d="M425,88 L430,82 L435,85 L432,92 L428,95 Z"/>
+ <!-- Scandinavia -->
+ <path d="M468,60 L478,55 L488,58 L495,65 L492,75 L485,80 L478,78 L472,72 L468,65 Z"/>
+ <!-- Africa -->
+ <path d="M445,155 L465,148 L488,145 L510,150 L525,162 L535,180 L540,205 L538,235 L530,260 L518,278 L502,288 L485,292 L468,288 L452,278 L442,262 L438,242 L436,220 L438,198 L442,178 Z"/>
+ <!-- Middle East -->
+ <path d="M515,125 L535,120 L555,125 L568,135 L575,148 L570,160 L558,168 L542,170 L528,165 L518,155 L512,142 L512,132 Z"/>
+ <!-- Asia (Russia) -->
+ <path d="M510,65 L540,55 L580,48 L630,45 L680,48 L730,55 L770,65 L800,78 L810,92 L805,105 L790,112 L770,115 L745,112 L720,108 L695,105 L670,102 L645,100 L620,98 L595,98 L570,100 L545,105 L525,110 L515,105 L510,95 L508,82 Z"/>
+ <!-- Asia (East) -->
+ <path d="M730,100 L755,95 L778,100 L795,112 L805,128 L800,145 L788,158 L770,165 L750,168 L730,165 L715,155 L708,142 L710,128 L718,115 Z"/>
+ <!-- India -->
+ <path d="M620,148 L640,142 L658,148 L668,162 L670,180 L665,198 L655,210 L640,215 L625,210 L615,198 L610,182 L612,165 L615,155 Z"/>
+ <!-- Southeast Asia -->
+ <path d="M680,168 L700,162 L718,168 L728,180 L732,195 L725,208 L712,215 L698,212 L688,202 L682,188 L680,178 Z"/>
+ <!-- Japan -->
+ <path d="M815,105 L822,98 L828,102 L825,112 L820,118 L815,115 Z"/>
+ <!-- Australia -->
+ <path d="M720,295 L755,288 L785,292 L805,302 L812,318 L805,335 L788,342 L765,345 L742,340 L725,328 L718,312 Z"/>
+ <!-- New Zealand -->
+ <path d="M830,345 L838,338 L842,342 L840,352 L835,358 L830,355 Z"/>
+ <!-- Greenland -->
+ <path d="M280,45 L310,38 L340,42 L355,55 L350,70 L335,78 L315,80 L298,75 L285,65 L278,55 Z"/>
+ </g>
+ <!-- Grid lines -->
+ <g stroke="#2a3a4c" stroke-width="0.3" opacity="0.2">
+ <line x1="0" y1="250" x2="1000" y2="250"/>
+ <line x1="500" y1="0" x2="500" y2="500"/>
+ <line x1="0" y1="125" x2="1000" y2="125"/>
+ <line x1="0" y1="375" x2="1000" y2="375"/>
+ <line x1="250" y1="0" x2="250" y2="500"/>
+ <line x1="750" y1="0" x2="750" y2="500"/>
+ <line x1="0" y1="62" x2="1000" y2="62" stroke-dasharray="4,8"/>
+ <line x1="0" y1="187" x2="1000" y2="187" stroke-dasharray="4,8"/>
+ <line x1="0" y1="312" x2="1000" y2="312" stroke-dasharray="4,8"/>
+ <line x1="0" y1="437" x2="1000" y2="437" stroke-dasharray="4,8"/>
+ <line x1="125" y1="0" x2="125" y2="500" stroke-dasharray="4,8"/>
+ <line x1="375" y1="0" x2="375" y2="500" stroke-dasharray="4,8"/>
+ <line x1="625" y1="0" x2="625" y2="500" stroke-dasharray="4,8"/>
+ <line x1="875" y1="0" x2="875" y2="500" stroke-dasharray="4,8"/>
+ </g>
+ <!-- Country labels (rendered by JS) -->
+ <g id="country-labels"></g>
+ <!-- Attack lines rendered here -->
+ <g id="attack-lines"></g>
+ <!-- Threat dots rendered here -->
+ <g id="threat-dots"></g>
+ <!-- Animated particles -->
+ <g id="attack-particles"></g>
+ <!-- Country count badges -->
+ <g id="country-badges"></g>
+ </svg>
+ <!-- Map overlay stats -->
+ <div class="map-overlay-stats">
+ <div class="map-stat"><span class="map-stat-val" id="map-threats">0</span><span class="map-stat-label">Threats</span></div>
+ <div class="map-stat"><span class="map-stat-val" id="map-countries">0</span><span class="map-stat-label">Countries</span></div>
+ <div class="map-stat"><span class="map-stat-val" id="map-blocked">0</span><span class="map-stat-label">Blocked</span></div>
+ <div class="map-stat"><span class="map-stat-val" id="map-pps">0</span><span class="map-stat-label">Attacks/s</span></div>
+ </div>
+ <!-- Threat Detail Panel (shown on dot click) -->
+ <div class="threat-detail-panel" id="threat-detail-panel" style="display:none;position:absolute;top:10px;right:10px;width:280px;background:rgba(15,17,23,0.95);border:1px solid var(--border);border-radius:8px;padding:10px;z-index:10;backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,0.5)">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+ <span style="font-size:0.7rem;font-weight:700;color:var(--text-primary)" id="tdp-title">Threat Details</span>
+ <button onclick="document.getElementById('threat-detail-panel').style.display='none'" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.8rem;padding:2px 6px;border-radius:3px">&times;</button>
+ </div>
+ <div id="tdp-content" style="font-size:0.6rem;color:var(--text-secondary);line-height:1.6"></div>
+ </div>
+ <!-- Attacker Timezone Clocks -->
+ <div class="attacker-clocks" id="attacker-clocks" style="display:none;position:absolute;bottom:55px;left:10px;right:10px;background:rgba(15,17,23,0.92);border:1px solid var(--border);border-radius:6px;padding:6px 10px;display:none;flex-wrap:wrap;gap:6px;z-index:5">
+ <div style="width:100%;font-size:0.55rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px">Attacker Timezones</div>
+ <div id="clock-list" style="display:flex;flex-wrap:wrap;gap:8px;width:100%"></div>
+ </div>
+ <!-- Severity legend -->
+ <div class="map-legend" id="map-legend">
+ <div class="map-legend-item"><span class="map-legend-dot" style="background:#ef4444"></span> Critical</div>
+ <div class="map-legend-item"><span class="map-legend-dot" style="background:#f97316"></span> High</div>
+ <div class="map-legend-item"><span class="map-legend-dot" style="background:#eab308"></span> Medium</div>
+ <div class="map-legend-item"><span class="map-legend-dot" style="background:#3b82f6"></span> Low</div>
+ </div>
+ <!-- Live Intel Feed ticker -->
+ <div class="map-intel-ticker" id="map-intel-ticker">
+ <div class="intel-ticker-header">
+ <div class="intel-ticker-label">LIVE INTEL</div>
+ <div class="intel-ticker-stats" id="intel-ticker-stats"></div>
+ </div>
+ <div class="intel-ticker-scroll" id="intel-ticker-scroll">
+ <div class="intel-ticker-content" id="intel-ticker-content">Connecting to threat feeds...</div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Incident Timeline -->
+ <div class="section-title" style="margin-top:1.2rem;display:flex;align-items:center;gap:0.5rem">
+ <span>Incident Timeline</span>
+ <span id="tl-live" style="font-size:0.55rem;background:var(--success);color:#000;padding:1px 6px;border-radius:8px;display:none">LIVE</span>
+ <div id="tl-summary" style="margin-left:auto;display:flex;gap:0.8rem;font-size:0.6rem">
+ <span id="tl-active-count" style="color:var(--accent-light)">0 Active</span>
+ <span id="tl-completed-count" style="color:var(--success)">0 Contained</span>
+ <span id="tl-sla-ok" style="color:var(--info)">0 SLA OK</span>
+ <span id="tl-sla-breached" style="color:var(--critical);display:none">0 Breached</span>
+ </div>
+ </div>
+ <div id="incident-timeline" style="display:flex;flex-direction:column;gap:0.6rem;max-height:500px;overflow-y:auto;scroll-behavior:smooth">
+ <div style="color:var(--text-muted);font-size:0.75rem;padding:0.5rem 0">Load alerts to see the containment timeline</div>
+ </div>
+ </div>

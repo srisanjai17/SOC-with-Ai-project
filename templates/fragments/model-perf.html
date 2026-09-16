@@ -1,0 +1,89 @@
+ <!-- MODEL PERFORMANCE MONITORING -->
+ <section class="card" id="model-monitor" style="margin-top:1.2rem">
+ <div class="section-title" style="display:flex;align-items:center;gap:0.5rem">
+ <span>&#128200; Model Performance Monitoring</span>
+ <span id="model-monitor-status" class="status-badge status-ok">LIVE</span>
+ </div>
+ <p style="color:var(--text-muted);font-size:0.82rem;margin-bottom:1rem">
+ Real-time accuracy, precision, recall, F1, and drift tracking for all AI models.
+ </p>
+ <!-- Summary Cards -->
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0.8rem;margin-bottom:1rem" id="model-summary-cards">
+ <div class="stat-card" style="text-align:center">
+ <div style="font-size:1.6rem;font-weight:700;color:var(--accent)" id="mm-accuracy">--</div>
+ <div style="font-size:0.72rem;color:var(--text-muted)">Ensemble Accuracy</div>
+ </div>
+ <div class="stat-card" style="text-align:center">
+ <div style="font-size:1.6rem;font-weight:700;color:var(--accent)" id="mm-precision">--</div>
+ <div style="font-size:0.72rem;color:var(--text-muted)">Ensemble Precision</div>
+ </div>
+ <div class="stat-card" style="text-align:center">
+ <div style="font-size:1.6rem;font-weight:700;color:var(--accent)" id="mm-recall">--</div>
+ <div style="font-size:0.72rem;color:var(--text-muted)">Ensemble Recall</div>
+ </div>
+ <div class="stat-card" style="text-align:center">
+ <div style="font-size:1.6rem;font-weight:700;color:var(--accent)" id="mm-f1">--</div>
+ <div style="font-size:0.72rem;color:var(--text-muted)">Ensemble F1</div>
+ </div>
+ <div class="stat-card" style="text-align:center">
+ <div style="font-size:1.6rem;font-weight:700" id="mm-drift">--</div>
+ <div style="font-size:0.72rem;color:var(--text-muted)">Drift Status</div>
+ </div>
+ <div class="stat-card" style="text-align:center">
+ <div style="font-size:1.6rem;font-weight:700;color:var(--accent)" id="mm-predictions">--</div>
+ <div style="font-size:0.72rem;color:var(--text-muted)">Total Predictions</div>
+ </div>
+ </div>
+ <!-- Performance Chart -->
+ <div style="background:var(--bg-secondary);border-radius:8px;padding:1rem;margin-bottom:1rem">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+ <span style="font-weight:600;font-size:0.85rem">Performance Over Time</span>
+ <select id="mm-model-select" style="background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:0.2rem 0.5rem;color:var(--text);font-size:0.75rem">
+ <option value="ensemble">Ensemble</option>
+ <option value="isolation_forest">Isolation Forest</option>
+ <option value="autoencoder">Autoencoder</option>
+ <option value="nlp_classifier">NLP Classifier</option>
+ <option value="behavior_profiler">Behavior Profiler</option>
+ <option value="ip_reputation">IP Reputation</option>
+ <option value="historical_risk">Historical Risk</option>
+ </select>
+ </div>
+ <canvas id="mm-chart" height="180" style="width:100%"></canvas>
+ </div>
+ <!-- Model Comparison Table -->
+ <div style="overflow-x:auto">
+ <table style="width:100%;font-size:0.78rem;border-collapse:collapse">
+ <thead>
+ <tr style="border-bottom:1px solid var(--border)">
+ <th style="text-align:left;padding:0.4rem;color:var(--text-muted)">Model</th>
+ <th style="text-align:center;padding:0.4rem;color:var(--text-muted)">Accuracy</th>
+ <th style="text-align:center;padding:0.4rem;color:var(--text-muted)">Precision</th>
+ <th style="text-align:center;padding:0.4rem;color:var(--text-muted)">Recall</th>
+ <th style="text-align:center;padding:0.4rem;color:var(--text-muted)">F1</th>
+ <th style="text-align:center;padding:0.4rem;color:var(--text-muted)">Drift</th>
+ </tr>
+ </thead>
+ <tbody id="mm-model-table"></tbody>
+ </table>
+ </div>
+ <!-- Confusion Matrix -->
+ <div style="margin-top:1rem">
+ <div style="font-weight:600;font-size:0.85rem;margin-bottom:0.5rem">Confusion Matrix (Ensemble)</div>
+ <div style="display:grid;grid-template-columns:auto 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:0;background:var(--bg-secondary);border-radius:8px;padding:1rem;font-size:0.8rem">
+ <div></div>
+ <div style="text-align:center;font-weight:600;color:var(--text-muted);padding:0.3rem">Predicted: Normal</div>
+ <div style="text-align:center;font-weight:600;color:var(--text-muted);padding:0.3rem">Predicted: Threat</div>
+ <div style="font-weight:600;color:var(--text-muted);padding:0.3rem;writing-mode:vertical-rl;text-align:center">Actual: Normal</div>
+ <div style="text-align:center;padding:0.8rem;border-radius:4px;background:rgba(34,197,94,0.15);color:#22c55e;font-weight:700" id="mm-tn">0</div>
+ <div style="text-align:center;padding:0.8rem;border-radius:4px;background:rgba(239,68,68,0.15);color:#ef4444;font-weight:700" id="mm-fp">0</div>
+ <div style="font-weight:600;color:var(--text-muted);padding:0.3rem;writing-mode:vertical-rl;text-align:center">Actual: Threat</div>
+ <div style="text-align:center;padding:0.8rem;border-radius:4px;background:rgba(239,68,68,0.15);color:#ef4444;font-weight:700" id="mm-fn">0</div>
+ <div style="text-align:center;padding:0.8rem;border-radius:4px;background:rgba(34,197,94,0.15);color:#22c55e;font-weight:700" id="mm-tp">0</div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Back to Top -->
+ <button class="back-to-top" id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top" aria-label="Back to top">↑</button>
+
+n <!-- Footer -->

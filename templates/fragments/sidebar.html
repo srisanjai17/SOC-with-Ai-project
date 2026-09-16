@@ -1,0 +1,153 @@
+
+ <!-- Sidebar: Analytics + integrations -->
+ <div class="sidebar">
+ <!-- Feedback accuracy -->
+ <div class="sidebar-card">
+ <h3>Feedback Accuracy</h3>
+ <div class="accuracy-ring">
+ <div class="pct" id="fb-accuracy" style="color:var(--text-muted)">--</div>
+ <div class="sublabel">Overall true-positive rate</div>
+ </div>
+ <div class="metric-row"><span class="metric-label">Total feedback</span><span class="metric-value" id="fb-total">0</span></div>
+ <div class="metric-row"><span class="metric-label">True positives</span><span class="metric-value good" id="fb-tp">0</span></div>
+ <div class="metric-row"><span class="metric-label">False positives</span><span class="metric-value bad" id="fb-fp">0</span></div>
+ <div class="metric-row"><span class="metric-label">Recent accuracy (50)</span><span class="metric-value" id="fb-recent">--</span></div>
+ <div class="metric-row"><span class="metric-label">Improvement signal</span><span class="metric-value" id="fb-improve">--</span></div>
+ </div>
+
+ <!-- Adaptive Scorer -->
+ <div class="sidebar-card">
+ <h3>AI Models</h3>
+ <div class="metric-row"><span class="metric-label">Isolation Forest</span><span class="metric-value" id="sc-trained">No</span></div>
+ <div class="metric-row"><span class="metric-label">Autoencoder</span><span class="metric-value" id="sc-ae-trained">No</span></div>
+ <div class="metric-row"><span class="metric-label">Training samples</span><span class="metric-value" id="sc-samples">0</span></div>
+ <div class="metric-row"><span class="metric-label">Tracked users</span><span class="metric-value" id="sc-users">0</span></div>
+ <div class="metric-row"><span class="metric-label">Known malicious IPs</span><span class="metric-value" id="sc-ips">0</span></div>
+ <div class="metric-row"><span class="metric-label">Historical incidents</span><span class="metric-value" id="sc-incidents">0</span></div>
+ <div class="metric-row"><span class="metric-label">SHAP installed</span><span class="metric-value" id="sc-shap">No</span></div>
+ </div>
+
+ <!-- Trust Score Widget -->
+ <div class="sidebar-card">
+ <h3>Analyst Trust Score</h3>
+ <div id="trust-score-panel">
+ <div style="text-align:center;padding:0.8rem 0">
+ <div style="font-size:2.2rem;font-weight:800;color:var(--accent-light)" id="trust-score-value">--</div>
+ <div style="font-size:0.7rem;color:var(--text-muted);margin-top:0.2rem" id="trust-score-label">Waiting for feedback...</div>
+ </div>
+ <div class="bar-bg" style="margin:0 0.5rem"><div class="bar-fill" id="trust-score-bar" style="width:0%;background:linear-gradient(90deg,var(--critical),var(--high),var(--accent),var(--success));transition:width 0.5s"></div></div>
+ <div style="margin-top:0.5rem;font-size:0.65rem">
+ <div class="metric-row"><span class="metric-label">Agreement Rate</span><span class="metric-value" id="trust-agreement">--</span></div>
+ <div class="metric-row"><span class="metric-label">Explanation Quality</span><span class="metric-value" id="trust-quality">--</span></div>
+ <div class="metric-row"><span class="metric-label">Calibration (ECE)</span><span class="metric-value" id="trust-calibration">--</span></div>
+ <div class="metric-row"><span class="metric-label">Feedback Signals</span><span class="metric-value" id="trust-feedback-count">0</span></div>
+ <div class="metric-row"><span class="metric-label">Consecutive Agreements</span><span class="metric-value" id="trust-streak">0</span></div>
+ </div>
+ </div>
+ </div>
+
+ <!-- How Explainability Works -->
+ <div class="sidebar-card">
+ <h3>How AI Explainability Works</h3>
+ <div id="how-it-works" style="font-size:0.65rem;color:var(--text-muted);line-height:1.5">
+ <div class="trust-step"><span style="color:var(--accent-light);font-weight:700">1.</span> <strong>6 AI models</strong> independently analyze each alert</div>
+ <div class="trust-step"><span style="color:var(--accent-light);font-weight:700">2.</span> <strong>Weighted ensemble</strong> combines predictions with adaptive weights</div>
+ <div class="trust-step"><span style="color:var(--accent-light);font-weight:700">3.</span> <strong>SHAP attribution</strong> explains exactly which factors drove the score</div>
+ <div class="trust-step"><span style="color:var(--accent-light);font-weight:700">4.</span> <strong>Confidence calibration</strong> ensures AI confidence matches accuracy</div>
+ <div class="trust-step"><span style="color:var(--accent-light);font-weight:700">5.</span> <strong>Continuous learning</strong> from analyst TP/FP feedback</div>
+ </div>
+ </div>
+
+ <!-- Integrations -->
+ <div class="sidebar-card">
+ <h3>SIEM/SOAR Integrations</h3>
+ <div class="int-status" id="int-status">
+ <div class="int-chip offline">Splunk: offline</div>
+ <div class="int-chip offline">ELK: offline</div>
+ <div class="int-chip offline">XSOAR: offline</div>
+ </div>
+ </div>
+
+ <!-- SOAR Automation Status -->
+ <div class="sidebar-card">
+ <h3>SOAR Automation</h3>
+ <div class="metric-row"><span class="metric-label">Active Rules</span><span class="metric-value" id="soar-rules">8</span></div>
+ <div class="metric-row"><span class="metric-label">Actions Triggered</span><span class="metric-value" id="soar-actions">0</span></div>
+ <div class="metric-row"><span class="metric-label">Time Saved</span><span class="metric-value" id="soar-time">0h</span></div>
+ <div class="metric-row"><span class="metric-label">Cost Saved</span><span class="metric-value" id="soar-cost">$0</span></div>
+ <div class="soar-action-log" id="soar-log"></div>
+ </div>
+
+ <!-- Incident Playbooks -->
+ <div class="sidebar-card">
+ <h3>Incident Playbooks</h3>
+ <div class="metric-row"><span class="metric-label">Active Incidents</span><span class="metric-value" id="inc-active">0</span></div>
+ <div class="metric-row"><span class="metric-label">Auto-Contained</span><span class="metric-value" id="inc-contained">0</span></div>
+ <div class="metric-row"><span class="metric-label">Escalated</span><span class="metric-value" id="inc-escalated">0</span></div>
+ <div class="metric-row"><span class="metric-label">SLA Breached</span><span class="metric-value" id="inc-sla" style="color:var(--high)">0</span></div>
+ <div class="metric-row"><span class="metric-label">MTTR</span><span class="metric-value" id="inc-mttr">--</span></div>
+ <div class="metric-row"><span class="metric-label">Severity P1</span><span class="metric-value" id="inc-p1" style="color:var(--critical)">0</span></div>
+ <div class="metric-row"><span class="metric-label">Severity P2</span><span class="metric-value" id="inc-p2" style="color:var(--high)">0</span></div>
+ <div class="metric-row"><span class="metric-label">Severity P3</span><span class="metric-value" id="inc-p3" style="color:var(--medium)">0</span></div>
+ <div id="inc-list" style="margin-top:0.4rem;max-height:180px;overflow-y:auto;"></div>
+ </div>
+
+ <!-- Webhook Notifications -->
+ <div class="sidebar-card">
+ <h3>Webhook Notifications</h3>
+ <div class="metric-row"><span class="metric-label">Active Webhooks</span><span class="metric-value" id="wh-active">0</span></div>
+ <div class="metric-row"><span class="metric-label">Deliveries Sent</span><span class="metric-value" id="wh-delivered">0</span></div>
+ <div class="metric-row"><span class="metric-label">Failed</span><span class="metric-value" id="wh-failed" style="color:var(--high)">0</span></div>
+ <div id="wh-list" style="margin-top:0.4rem;max-height:180px;overflow-y:auto;font-size:0.75rem;"></div>
+ </div>
+
+ <!-- Automated Response & Firewall -->
+ <div class="sidebar-card">
+ <h3 style="color:var(--danger)">Automated Response</h3>
+ <div class="metric-row"><span class="metric-label">IPs Blocked</span><span class="metric-value" id="ar-blocked" style="color:var(--danger)">0</span></div>
+ <div class="metric-row"><span class="metric-label">Devices Quarantined</span><span class="metric-value" id="ar-quarantined" style="color:#f97316">0</span></div>
+ <div class="metric-row"><span class="metric-label">Firewall Rules</span><span class="metric-value" id="ar-rules">0</span></div>
+ <div class="metric-row"><span class="metric-label">Response Actions</span><span class="metric-value" id="ar-actions">0</span></div>
+ <div id="ar-log" style="margin-top:0.4rem;max-height:150px;overflow-y:auto;font-size:0.7rem;font-family:monospace"></div>
+ </div>
+
+ <!-- Compliance & Audit -->
+ <div class="sidebar-card">
+ <h3>Compliance & Audit</h3>
+ <div class="metric-row"><span class="metric-label">Audit Entries</span><span class="metric-value" id="comp-entries">0</span></div>
+ <div class="metric-row"><span class="metric-label">Chain Integrity</span><span class="metric-value" id="comp-chain" style="color:var(--success)">OK</span></div>
+ <div class="metric-row"><span class="metric-label">Frameworks</span><span class="metric-value" id="comp-frameworks">--</span></div>
+ <div class="metric-row"><span class="metric-label">Reports Generated</span><span class="metric-value" id="comp-reports">0</span></div>
+ <div id="comp-log" style="margin-top:0.4rem;max-height:120px;overflow-y:auto;font-size:0.7rem"></div>
+ </div>
+
+ <!-- Severity Distribution Chart -->
+ <div class="sidebar-card">
+ <h3>Severity Distribution</h3>
+ <div id="sev-dist-chart">
+ <div class="sev-chart" id="sev-chart" style="display:flex;gap:2px;height:24px;border-radius:4px;overflow:hidden"></div>
+ <div style="display:flex;gap:0.6rem;margin-top:0.3rem;flex-wrap:wrap" id="sev-legend"></div>
+ </div>
+ </div>
+
+ <!-- Model Performance -->
+ <div class="sidebar-card">
+ <h3>Model Performance</h3>
+ <div class="model-perf">
+ <div class="metric-row"><span class="metric-label">Isolation Forest</span><span class="metric-value" id="mp-if-status">Not trained</span></div>
+ <div class="bar-bg"><div class="bar-fill" id="mp-if-bar" style="width:0%;background:var(--accent)"></div></div>
+ <div class="metric-row"><span class="metric-label">Autoencoder (PCA)</span><span class="metric-value" id="mp-ae-status">Not trained</span></div>
+ <div class="bar-bg"><div class="bar-fill" id="mp-ae-bar" style="width:0%;background:var(--success)"></div></div>
+ <div class="metric-row"><span class="metric-label">Behavior Profiler</span><span class="metric-value" id="mp-bp-status">0 users</span></div>
+ <div class="bar-bg"><div class="bar-fill" id="mp-bp-bar" style="width:0%;background:var(--high)"></div></div>
+ <div class="metric-row"><span class="metric-label">Anomaly Ensemble</span><span class="metric-value" id="mp-ens-status">--</span></div>
+ </div>
+ </div>
+
+ <!-- Scoring weights -->
+ <div class="sidebar-card">
+ <h3>Scoring Weights</h3>
+ <div id="weights-display"></div>
+ </div>
+ </div>
+ </div>

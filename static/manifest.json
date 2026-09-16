@@ -1,0 +1,37 @@
+{
+  "name": "SOC with AI - Security Dashboard",
+  "short_name": "SOC AI",
+  "description": "ML-powered SOC platform that filters, prioritizes, and explains security alerts",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#6366f1",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/static/og-image.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/og-image.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["security", "productivity", "utilities"],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "url": "/",
+      "description": "View alert triage dashboard"
+    },
+    {
+      "name": "Network Monitor",
+      "url": "/",
+      "description": "View network admin center"
+    }
+  ]
+}

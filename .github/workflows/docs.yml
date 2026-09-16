@@ -1,0 +1,95 @@
+# ═══════════════════════════════════════════════════════════════════
+# SOC with AI — Documentation Gate
+# ═══════════════════════════════════════════════════════════════════
+# README.md and docs/api/*.md are generated from the live OpenAPI schema
+# by scripts/generate_readme.py. This workflow fails the build when they
+# drift from it, instead of letting the docs advertise a stale endpoint
+# count.
+#
+# Why this is its own workflow rather than a job in ci.yml:
+#   ci.yml's push trigger ignores "**.md" and "docs/**", so a docs-only
+#   push would never run the check — which is exactly the case the gate
+#   exists for. Removing those filters from ci.yml instead would make a
+#   one-line README edit run the Docker build, publish a new :latest
+#   image and reach the deploy stage.
+# Keeping the gate here means it always runs for the files it guards,
+# costs one small job, and can be required on its own (see
+# branch-protection.yml).
+#
+# Reproduce locally:
+#   python scripts/generate_readme.py --check
+#   python -m pytest tests/test_generate_readme.py -q
+# ═══════════════════════════════════════════════════════════════════
+
+name: Documentation
+
+on:
+  push:
+    branches: [main, develop]
+    # Positive filter, deliberately narrow: every path that can change the
+    # generated docs. Note there is no paths-ignore here, so a push that
+    # only touches README.md or docs/ still runs the gate.
+    paths:
+      - "README.md"
+      - "docs/**"
+      - "src/**"
+      - "scripts/generate_readme.py"
+      - "tests/test_generate_readme.py"
+      - "requirements.txt"
+      - ".github/workflows/docs.yml"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  PYTHON_VERSION: "3.12"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    name: Documentation Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      # The generator imports the application, so it needs the real
+      # dependency set, not just the docs tooling.
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: README.md and docs/api/ match the OpenAPI schema
+        run: python scripts/generate_readme.py --check
+        env:
+          PYTHONIOENCODING: utf-8
+
+      - name: Show the drift diff
+        if: failure()
+        run: |
+          echo "::group::Drift"
+          python scripts/generate_readme.py --check || true
+          echo "::endgroup::"
+          echo "Fix locally with: python scripts/generate_readme.py"
+        env:
+          PYTHONIOENCODING: utf-8
+
+      # Runs here as well as in the ci.yml suite on purpose: that job passes
+      # -x, so an unrelated failure earlier in the run would stop collection
+      # before these proofs execute.
+      - name: Proof that the generator reproduces the docs byte-for-byte
+        run: python -m pytest tests/test_generate_readme.py -q
+        env:
+          PYTHONIOENCODING: utf-8

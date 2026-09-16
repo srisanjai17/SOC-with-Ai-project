@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ 
+ <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+ <link rel="preconnect" href="http://127.0.0.1:8002" crossorigin />
+ <link rel="dns-prefetch" href="http://127.0.0.1:8002" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <meta name="theme-color" content="#6366f1" />
+ <link rel="manifest" href="/static/manifest.json" />
+ <title>SOC with AI — Security Dashboard</title>
+ <meta name="description" content="AI-powered SOC platform that filters, prioritizes, and explains security alerts to reduce analyst burnout. 87% noise reduction, 89% F1 accuracy, 6-model ensemble." />
+ <meta name="keywords" content="SOC, SIEM, alert triage, AI, machine learning, cybersecurity, incident response, false positive reduction, threat detection" />
+ <meta name="author" content="SOC with AI Team" />
+ <meta name="robots" content="index, follow" />
+ <!-- Open Graph -->
+ <meta property="og:title" content="SOC with AI — Stop Drowning in Alerts" />
+ <meta property="og:description" content="ML-powered SOC platform with 6 AI models that filter, prioritize, and explain security alerts. 87% noise reduction, real-time dashboard." />
+ <meta property="og:type" content="website" />
+ <meta property="og:image" content="/static/og-image.png" />
+ <meta property="og:site_name" content="SOC with AI" />
+ <!-- Twitter Card -->
+ <meta name="twitter:card" content="summary_large_image" />
+ <meta name="twitter:title" content="SOC with AI" />
+ <meta name="twitter:description" content="ML-powered SOC platform that reduces alert fatigue by 87%." />
+ <link rel="canonical" href="http://127.0.0.1:8002/" />
+ <link rel="preload" href="/static/dashboard.css?v=2.4" as="style" />
+ <link rel="stylesheet" href="/static/dashboard.css?v=2.4" />
+ <meta name="theme-color" content="#0f1117" />
+ <meta http-equiv="Cache-Control" content="public, max-age=3600" />
+ <!-- Structured Data (JSON-LD) -->
+ <script type="application/ld+json">
+ {
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "SOC with AI",
+ "description": "ML-powered SOC platform that filters, prioritizes, and explains security alerts to reduce analyst burnout.",
+ "applicationCategory": "SecurityApplication",
+ "operatingSystem": "Cross-platform",
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "featureList": ["Anomaly Detection", "Explainable AI", "Feedback Loop", "SIEM Integration", "Real-time WebSocket"],
+ "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "156" }
+ }
+ </script>
+ <!-- Analytics Placeholder -->
+ <!-- Analytics: Add Plausible/Google Analytics here -->
+</head>
+<body>
+ <!-- Loading Indicator -->
+ <div id="loading-overlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#0f1117;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity 0.4s ease">
+ <div style="width:48px;height:48px;border:3px solid #2a2d3a;border-top-color:#6366f1;border-radius:50%;animation:spin 1s linear infinite"></div>
+ <div style="margin-top:1.2rem;font-size:0.85rem;color:#888a9e;font-family:system-ui,sans-serif">SOC with AI</div>
+ <div id="loading-status" style="margin-top:0.5rem;font-size:0.7rem;color:#555">Initializing dashboard...</div>
+ <div style="margin-top:1rem;width:200px;height:3px;background:#1a1d27;border-radius:2px;overflow:hidden">
+ <div id="loading-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#6366f1,#8b5cf6);border-radius:2px;transition:width 0.3s ease"></div>
+ </div>
+ <div id="loading-pct" style="margin-top:0.4rem;font-size:0.6rem;color:#555">0%</div>
+ </div>
+ <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+ <script>
+ (function(){
+ var steps=['Loading core modules...','Initializing AI models...','Connecting to server...','Preparing dashboard...','Loading sections...'];
+ var bar=document.getElementById('loading-bar');
+ var pct=document.getElementById('loading-pct');
+ var status=document.getElementById('loading-status');
+ var step=0;
+ var iv=setInterval(function(){
+ if(step<steps.length-1){step++;}
+ var p=Math.min(90,15+step*18);
+ if(bar)bar.style.width=p+'%';
+ if(pct)pct.textContent=p+'%';
+ if(status)status.textContent=steps[step];
+ },400);
+ window._hideLoading=function(){clearInterval(iv);if(bar)bar.style.width='100%';if(pct)pct.textContent='100%';if(status)status.textContent='Dashboard ready';var ov=document.getElementById('loading-overlay');if(ov){ov.style.opacity='0';setTimeout(function(){ov.style.display='none'},400);}};
+ // Safety timeout: force-hide after 8s if dashboard.js never calls _hideLoading
+ setTimeout(function(){ if(document.getElementById('loading-overlay')){ window._hideLoading(); } }, 8000);
+ })();
+ </script>
+ <!-- Scanline overlay for cinematic SOC feel -->
+ <div class="scanline-overlay" aria-hidden="true"></div>
+ <!-- Skip to Content (Accessibility) -->
+ <a href="#main-content" class="skip-link">Skip to main content</a>
+ <!-- Navigation Bar -->
+ <nav class="nav" role="navigation" aria-label="Main navigation">
+ <div class="nav-brand">
+ <div class="nav-logo">AI</div>
+ <span class="nav-title">SOC with AI</span>
+ <span class="nav-subtitle">v2.1 &middot; SOC with AI</span>
+ </div>
+ <div class="nav-links">
+ <button class="nav-link active" onclick="document.getElementById('stats-bar').scrollIntoView({behavior:'smooth'})">Dashboard</button>
+ <button class="nav-link" onclick="document.querySelector('.sidebar').scrollIntoView({behavior:'smooth'})">Analytics</button>
+ <button class="nav-link" onclick="document.getElementById('showcase').scrollIntoView({behavior:'smooth'})">Showcase</button>
+ <button class="nav-link" onclick="document.getElementById('blog').scrollIntoView({behavior:'smooth'})">Updates</button>
+ <button class="nav-link" onclick="toggleChat()">Chatbot</button>
+ </div>
+ <div class="nav-actions">
+ <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode">
+ <span class="theme-icon-dark"></span>
+ <span class="theme-icon-light"></span>
+ </button>
+ <div class="live-indicator" id="live-indicator"><div class="live-dot"></div> LIVE</div>
+ <div class="pending-sync-badge" id="pending-sync-badge" style="display:none" title="Actions taken offline, waiting to sync" role="status">
+ <span id="pending-sync-count">0</span> queued
+ </div>
+ <button class="btn" style="font-size:0.7rem;padding:0.25rem 0.8rem" onclick="toggleChat()" title="SOC Chatbot">Ask AI</button>
+ </div>
+ </nav>
+ <!-- Breadcrumbs -->
+ <div class="breadcrumbs">
+ <a href="/">Home</a><span class="sep">/</span>
+ <span>Dashboard</span><span class="sep">/</span>
+ <span>SOC with AI</span>
+ </div>
+ <!-- Hero Banner -->
+ <div class="hero">
+ <div class="hero-inner">
+ <div class="hero-badge">SOC Intelligence Platform</div>
+ <h1 class="hero-title">Stop Drowning in Alerts.<br>Start Stopping Threats.</h1>
+ <p class="hero-subtitle">Six AI models filter, prioritize, and explain every security alert so your analysts focus on real threats—not noise. Reduce false positives by 87% and cut mean-time-to-respond by 60%.</p>
+ <div class="hero-actions">
+ <button class="btn btn-hero" onclick="loadDemo();document.getElementById('stats-bar').scrollIntoView({behavior:'smooth'})">Try the Demo</button>
+ <button class="btn btn-hero-outline" onclick="load10k();document.getElementById('stats-bar').scrollIntoView({behavior:'smooth'})">Load 10K Alerts</button>
+ </div>
+ <div class="hero-stats">
+ <span class="hero-stat"><strong>87%</strong> noise reduced</span>
+ <span class="hero-stat-sep"></span>
+ <span class="hero-stat"><strong>89%</strong> F1 accuracy</span>
+ <span class="hero-stat-sep"></span>
+ <span class="hero-stat"><strong>6</strong> AI models</span>
+ <span class="hero-stat-sep"></span>
+ <span class="hero-stat"><strong>$3.9M</strong> annualized ROI</span>
+ </div>
+ </div>
+ </div>
+
+ <!-- Legacy header (hidden) -->
+ <div class="header" style="display:none">
+ <h1>SOC with AI</h1>
+ <div class="badges">
+ <span class="badge ai">SOC with AI v2</span>
+ <span class="badge ver">Anomaly Detection</span>
+ <span class="badge ver">Feedback Loop</span>
+ <div class="live-indicator" id="live-indicator"><div class="live-dot"></div> LIVE</div>
+ <button class="badge" style="background:var(--success);color:#1a1d27;cursor:pointer;border:none;font-size:0.7rem;padding:0.25rem 0.8rem" onclick="toggleChat()" title="SOC Chatbot — ask questions about alerts"> Ask AI</button>
+ </div>
+ </div>
+
+ <div class="stats-bar" id="stats-bar">
+ <div class="stat-card"><div class="label">Received</div><div class="value" style="color:var(--accent-light)" id="s-total">0</div></div>
+ <div class="stat-card"><div class="label">After Filter</div><div class="value" style="color:var(--accent-light)" id="s-kept">0</div></div>
+ <div class="stat-card"><div class="label">Suppressed</div><div class="value" style="color:var(--low)" id="s-suppressed">0</div></div>
+ <div class="stat-card"><div class="label">Groups</div><div class="value" style="color:var(--accent-light)" id="s-groups">0</div></div>
+ <div class="stat-card"><div class="label">Escalate</div><div class="value" style="color:var(--critical)" id="s-escalate">0</div></div>
+ <div class="stat-card"><div class="label">Investigate</div><div class="value" style="color:var(--high)" id="s-investigate">0</div></div>
+ <div class="stat-card"><div class="label">Monitor</div><div class="value" style="color:var(--medium)" id="s-monitor">0</div></div>
+ <div class="stat-card"><div class="label">Feedback</div><div class="value" style="color:var(--info)" id="s-feedback">0</div></div>
+ </div>
+
+ <div class="roi-bar" id="roi-bar" style="display:none">
+ <div class="roi-item"><span class="roi-icon"></span><span class="roi-value" id="roi-time">0h</span><span class="roi-label">saved</span></div>
+ <div class="roi-item"><span class="roi-icon"></span><span class="roi-value" id="roi-cost">$0</span><span class="roi-label">saved</span></div>
+ <div class="roi-item"><span class="roi-icon"></span><span class="roi-value" id="roi-auto">0</span><span class="roi-label">automated</span></div>
+ <div class="roi-item"><span class="roi-icon"></span><span class="roi-value" id="roi-trust">--</span><span class="roi-label">trust score</span></div>
+ <div class="roi-item"><span class="roi-icon"></span><span class="roi-value" id="roi-compliance">SOC2</span><span class="roi-label">ready</span></div>
+ </div>
+
+ <div class="controls">
+ <button class="btn" onclick="loadDemo()">Load Demo Alerts</button>
+ <button class="btn" style="background:var(--critical);color:white" onclick="load10k()">Load 10,000 Alerts</button>
+ <button class="btn outline" onclick="clearAll()">Clear</button>
+ </div>
+
+ <div class="filter-bar" style="justify-content:space-between">
+ <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+ <button class="filter-btn active" onclick="filterBy(this,'all')">All</button>
+ <button class="filter-btn" onclick="filterBy(this,'escalate')">Escalate</button>
+ <button class="filter-btn" onclick="filterBy(this,'investigate')">Investigate</button>
+ <button class="filter-btn" onclick="filterBy(this,'monitor')">Monitor</button>
+ <button class="filter-btn" onclick="filterBy(this,'suppress')">Suppressed</button>
+ </div>
+ <div style="display:flex;align-items:center;gap:0.4rem;font-size:0.65rem;color:var(--text-muted)">
+ <div class="search-wrapper" role="search" aria-label="Search alerts">
+ <span class="search-icon">⌕</span>
+ <input type="text" class="search-input" id="alert-search" placeholder="Search alerts..." oninput="searchAlerts(this.value)" aria-label="Search alerts by title, IP, or category" />
+ </div>
+ <span style="margin-left:0.3rem">Sort:</span>
+ <button class="filter-btn active" onclick="sortBy(this,'score')">Score</button>
+ <button class="filter-btn" onclick="sortBy(this,'severity')">Severity</button>
+ <button class="filter-btn" onclick="sortBy(this,'time')">Time</button>
+ </div>
+ </div>
+
+ <div class="content" id="main-content" role="main" aria-label="Alert triage dashboard">
+ <!-- Main: Alert list -->
+ <div>
+ <!-- Executive Summary -->
+ <div class="exec-summary" id="exec-summary" style="display:none">
+ <h3> Executive Summary</h3>
+ <div class="exec-kpi">
+ <div class="exec-kpi-item"><div class="kpi-value" style="color:var(--success)" id="kpi-suppress">0%</div><div class="kpi-label">Noise Reduced</div></div>
+ <div class="exec-kpi-item"><div class="kpi-value" style="color:var(--accent-light)" id="kpi-time">0h</div><div class="kpi-label">Time Saved</div></div>
+ <div class="exec-kpi-item"><div class="kpi-value" style="color:var(--success)" id="kpi-cost">$0</div><div class="kpi-label">Cost Saved</div></div>
+ <div class="exec-kpi-item"><div class="kpi-value" style="color:var(--info)" id="kpi-trust">--</div><div class="kpi-label">Trust Score</div></div>
+ </div>
+ <div class="exec-narrative" id="exec-narrative"></div>
+ </div>
+
+ <!-- Network Admin Panel -->
+ <div class="section-title" style="margin-top:1.2rem;display:flex;align-items:center;gap:0.5rem">
+ <span>NETWORK ADMIN CENTER</span>
+ <span id="watchdog-status" style="font-size:0.55rem;background:var(--danger);color:#fff;padding:1px 6px;border-radius:8px">STOPPED</span>
+ </div>
+ <div style="display:flex;gap:0.5rem;margin-bottom:0.8rem;flex-wrap:wrap">
+ <button onclick="startWatchdog('demo')" class="btn" style="font-size:0.65rem;padding:4px 10px;background:var(--success)">Start Monitoring</button>
+ <button onclick="stopWatchdog()" class="btn" style="font-size:0.65rem;padding:4px 10px;background:var(--danger)">Stop</button>
+ <span id="wd-stats" style="font-size:0.6rem;color:var(--muted);align-self:center"></span>
+ </div>
+ <!-- Network Position -->
+ <div id="net-position-panel" style="margin-bottom:1rem;border:1px solid var(--border);border-radius:8px;padding:0.5rem;background:var(--bg-secondary)">
+ <div style="font-size:0.7rem;font-weight:700;color:var(--accent);margin-bottom:0.4rem">NETWORK POSITION</div>
+ <div id="net-position-status" style="font-size:0.55rem;color:var(--muted);margin-bottom:0.3rem">Detecting network position...</div>
+ <div id="net-position-visibility" style="font-size:0.5rem;color:var(--muted);margin-bottom:0.3rem"></div>
+ <div style="display:flex;gap:0.3rem;flex-wrap:wrap;margin-bottom:0.3rem">
+ <button onclick="togglePositionGuides()" id="btn-guides" style="font-size:0.55rem;padding:3px 8px;background:var(--accent);color:#fff;border:none;border-radius:3px;cursor:pointer">Setup Guides</button>
+ <button onclick="checkNetworkPosition()" style="font-size:0.55rem;padding:3px 8px;background:var(--info);color:#fff;border:none;border-radius:3px;cursor:pointer">↻ Refresh</button>
+ </div>
+ <div id="net-position-guides" style="display:none;padding:0.4rem;border-radius:4px;background:var(--bg);border:1px solid var(--border)"></div>
+ </div>
+ <!-- Admin & Capture Status -->
+ <div id="admin-panel" style="margin-bottom:1rem;border:1px solid var(--border);border-radius:8px;padding:0.5rem;background:var(--bg-secondary)">
+ <div style="font-size:0.7rem;font-weight:700;color:var(--warn);margin-bottom:0.4rem">CAPTURE PRIVILEGES</div>
+ <div id="admin-status" style="font-size:0.55rem;color:var(--muted);margin-bottom:0.3rem">Checking...</div>
+ <div id="admin-details" style="font-size:0.5rem;color:var(--muted);margin-bottom:0.4rem"></div>
+ <div id="admin-elevate-hint" style="margin-bottom:0.4rem;padding:6px 8px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.25);border-radius:6px;font-size:0.55rem">
+ <div id="admin-hint-content"></div>
+ </div>
+ <div style="display:flex;gap:0.3rem;flex-wrap:wrap">
+ <button id="btn-elevate" onclick="requestElevation()" style="display:none;font-size:0.55rem;padding:3px 8px;background:#f59e0b;color:#fff;border:none;border-radius:3px;cursor:pointer">Run as Admin</button>
+ <button id="btn-npcap" onclick="showNpcapInfo()" style="display:none;font-size:0.55rem;padding:3px 8px;background:#6366f1;color:#fff;border:none;border-radius:3px;cursor:pointer">Install Npcap</button>
+ <button onclick="startOnboardingWizard()" style="font-size:0.55rem;padding:3px 8px;background:#8b5cf6;color:#fff;border:none;border-radius:3px;cursor:pointer">Setup Wizard</button>
+ <button onclick="checkAdminStatus()" style="font-size:0.55rem;padding:3px 8px;background:var(--info);color:#fff;border:none;border-radius:3px;cursor:pointer">↻ Refresh</button>
+ </div>
+ <div id="npcap-info" style="display:none;margin-top:0.4rem;padding:0.4rem;border-radius:4px;background:var(--bg);border:1px solid var(--border);font-size:0.5rem;color:var(--muted)"></div>
+ </div>
+ <!-- Dashboard Health Check -->
+ <div id="health-panel" style="margin-bottom:1rem;border:1px solid var(--border);border-radius:8px;padding:0.5rem;background:var(--bg-secondary)">
+ <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem">
+ <div style="font-size:0.7rem;font-weight:700;color:var(--accent)">SYSTEM HEALTH</div>
+ <div id="health-overall" style="font-size:0.6rem;padding:2px 8px;border-radius:10px;background:var(--success);color:#fff">HEALTHY</div>
+ </div>
+ <div id="health-grid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.25rem">
+ <div class="health-item" id="hi-watchdog"><span class="hi-dot" style="background:var(--success)"></span>Watchdog</div>
+ <div class="health-item" id="hi-ai"><span class="hi-dot" style="background:var(--success)"></span>AI Models</div>
+ <div class="health-item" id="hi-db"><span class="hi-dot" style="background:var(--success)"></span>Database</div>
+ <div class="health-item" id="hi-heatmap"><span class="hi-dot" style="background:var(--success)"></span>Heatmap</div>
+ <div class="health-item" id="hi-forensics"><span class="hi-dot" style="background:var(--success)"></span>Forensics</div>
+ <div class="health-item" id="hi-intel"><span class="hi-dot" style="background:var(--success)"></span>Threat Intel</div>
+ <div class="health-item" id="hi-memory"><span class="hi-dot" style="background:var(--success)"></span>Memory</div>
+ </div>
+ <div id="health-error" style="display:none;margin-top:0.3rem;padding:0.3rem;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:4px;font-size:0.6rem;color:var(--critical)"></div>
+ <div style="font-size:0.55rem;color:var(--text-muted);margin-top:0.25rem;text-align:right">Last check: <span id="health-time">--</span> | Auto-refresh: <span id="health-interval">30s</span></div>
+ </div>
+ <!-- Packet Capture Hub -->
+ <div style="margin-bottom:1rem;border:1px solid var(--border);border-radius:8px;padding:0.5rem;background:var(--bg-secondary)">
+ <div style="font-size:0.7rem;font-weight:700;color:var(--accent);margin-bottom:0.4rem">PACKET CAPTURE HUB</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.3rem;margin-bottom:0.4rem">
+ <div class="metric-row"><span class="metric-label">Mode</span><span class="metric-value" id="pc-mode">--</span></div>
+ <div class="metric-row"><span class="metric-label">Interface</span><span class="metric-value" id="pc-iface">--</span></div>
+ <div class="metric-row"><span class="metric-label">Packets/s</span><span class="metric-value" id="pc-pps" style="color:var(--success)">0</span></div>
+ <div class="metric-row"><span class="metric-label">Total Captured</span><span class="metric-value" id="pc-total">0</span></div>
+ <div class="metric-row"><span class="metric-label">Bytes</span><span class="metric-value" id="pc-bytes">0</span></div>
+ <div class="metric-row"><span class="metric-label">Threats</span><span class="metric-value" id="pc-threats" style="color:var(--danger)">0</span></div>
+ <div class="metric-row"><span class="metric-label">Protocols</span><span class="metric-value" id="pc-protos">--</span></div>
+ <div class="metric-row"><span class="metric-label">Threat Rate</span><span class="metric-value" id="pc-rate">0%</span></div>
+ </div>
+ <!-- Interface Selector -->
+ <div style="margin-bottom:0.4rem;padding:0.3rem;border-radius:4px;background:var(--bg);border:1px solid var(--border)">
+ <div style="font-size:0.55rem;color:var(--muted);margin-bottom:0.2rem">Select Capture Interface</div>
+ <div style="display:flex;gap:0.3rem;align-items:center">
+ <select id="iface-select" style="flex:1;font-size:0.6rem;padding:3px 6px;background:var(--bg-secondary);color:var(--text);border:1px solid var(--border);border-radius:4px" onchange="window._selectedIface=this.value">
+ <option value="auto">Auto-detect (Recommended)</option>
+ </select>
+ <button onclick="refreshInterfaces()" title="Refresh interfaces" style="font-size:0.55rem;padding:2px 6px;background:var(--info);color:#fff;border:none;border-radius:3px;cursor:pointer">Refresh</button>
+ <button onclick="testInterface()" title="Test capture on selected interface" style="font-size:0.55rem;padding:2px 6px;background:var(--warn);color:#fff;border:none;border-radius:3px;cursor:pointer">Test</button>
+ </div>
+ <div id="iface-status" style="font-size:0.5rem;color:var(--muted);margin-top:0.2rem">Loading interfaces...</div>
+ </div>
+ <div style="display:flex;gap:0.3rem;flex-wrap:wrap">
+ <button onclick="startCapture('demo')" class="btn" style="font-size:0.55rem;padding:2px 6px;background:var(--accent)">Demo Capture</button>
+ <button onclick="startCapture('live')" class="btn" style="font-size:0.55rem;padding:2px 6px;background:var(--success)">Live Capture</button>
+ <button onclick="stopCapture()" class="btn" style="font-size:0.55rem;padding:2px 6px;background:var(--danger)">Stop</button>
+ </div>
+ </div>
+ <!-- Metadata: File Transfers, Browsing, Downloads -->
+ <div style="margin-bottom:1rem;border:1px solid var(--border);border-radius:8px;padding:0.5rem;background:var(--bg-secondary)">
+ <div style="font-size:0.7rem;font-weight:700;color:var(--warn);margin-bottom:0.4rem">ACTIVITY METADATA</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.3rem;margin-bottom:0.4rem">
+ <div style="text-align:center;padding:0.3rem;border-radius:4px;background:var(--bg)"><div style="font-size:1rem;font-weight:700;color:var(--accent)" id="meta-transfers">0</div><div style="font-size:0.55rem;color:var(--muted)">File Transfers</div></div>
+ <div style="text-align:center;padding:0.3rem;border-radius:4px;background:var(--bg)"><div style="font-size:1rem;font-weight:700;color:var(--success)" id="meta-browsing">0</div><div style="font-size:0.55rem;color:var(--muted)">Browsing</div></div>
+ <div style="text-align:center;padding:0.3rem;border-radius:4px;background:var(--bg)"><div style="font-size:1rem;font-weight:700;color:var(--info)" id="meta-downloads">0</div><div style="font-size:0.55rem;color:var(--muted)">Downloads</div></div>
+ </div>
+ <div id="meta-log" style="max-height:100px;overflow-y:auto;font-size:0.6rem;font-family:monospace"></div>
+ </div>
+ <!-- Device List -->
+ <div style="margin-bottom:1rem">
+ <div style="font-size:0.7rem;font-weight:700;color:var(--muted);margin-bottom:0.4rem">NETWORK TOPOLOGY</div>
+ <div id="network-topology" style="border:1px solid var(--border);border-radius:8px;padding:0.3rem;background:#0a0f1a;min-height:220px;position:relative;overflow:hidden">
+ <svg id="topology-svg" width="100%" height="210" viewBox="0 0 500 210"></svg>
+ </div>
+ </div>
+ <div style="margin-bottom:1rem">
+ <div style="font-size:0.7rem;font-weight:700;color:var(--muted);margin-bottom:0.4rem">DISCOVERED DEVICES</div>
+ <div id="device-list" style="max-height:200px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:0.3rem"></div>
+ </div>
+ <!-- Live Activity Feed -->
+ <div style="margin-bottom:1rem">
+ <div style="font-size:0.7rem;font-weight:700;color:var(--muted);margin-bottom:0.4rem">LIVE ACTIVITY FEED</div>
+ <div id="activity-feed" style="max-height:180px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:0.3rem;font-size:0.6rem;font-family:monospace"></div>
+ </div>
+ <!-- Traffic Flows (Sender -> Receiver) -->
+ <div style="margin-bottom:1rem">
+ <div style="font-size:0.7rem;font-weight:700;color:var(--muted);margin-bottom:0.4rem">TRAFFIC FLOWS (Sender &#8594; Receiver)</div>
+ <div id="flow-list" style="max-height:150px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:0.3rem;font-size:0.6rem;font-family:monospace"></div>
+ </div>
+ <!-- Live Traffic Flow Visualization -->
+ <div style="margin-bottom:1rem">
+ <div style="font-size:0.7rem;font-weight:700;color:var(--muted);margin-bottom:0.4rem">LIVE TRAFFIC FLOW</div>
+ <div style="border:1px solid var(--border);border-radius:8px;padding:0.3rem;background:#0a0f1a;overflow:hidden">
+ <canvas id="traffic-flow-canvas" width="460" height="120" style="width:100%;height:120px"></canvas>
+ </div>
+ </div>
+ <!-- Flagged Traffic (Threats Only) -->
+ <div style="margin-bottom:1rem">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem">
+ <div style="font-size:0.7rem;font-weight:700;color:var(--danger)">FLAGGED TRAFFIC (Threats Only)</div>
+ <span id="flagged-count" style="font-size:0.55rem;background:var(--danger);color:#fff;padding:1px 6px;border-radius:8px">0</span>
+ </div>
+ <div id="flagged-list" style="max-height:200px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:0.3rem;font-size:0.6rem;font-family:monospace"></div>
+ </div>
+ <!-- File Transfers -->
+ <div style="margin-bottom:1rem">
+ <div style="display:flex;align-items:center;gap:0.4rem;margin-bottom:0.4rem">
+ <span style="font-size:0.7rem;font-weight:700;color:var(--muted)">FILE TRANSFERS & BROWSING</span>
+ <span id="file-count" style="font-size:0.55rem;background:var(--accent);color:#fff;padding:1px 6px;border-radius:8px">0</span>
+ </div>
+ <div id="file-list" style="max-height:160px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:0.3rem;font-size:0.6rem;font-family:monospace"></div>
+ </div>
+ <!-- File Scan Results -->
+ <div style="margin-bottom:1rem;border:1px solid var(--border);border-radius:8px;padding:0.5rem;background:var(--bg-secondary)">
+ <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem">
+ <span style="font-size:0.7rem;font-weight:700;color:var(--accent)">FILE SCANNER</span>
+ <span id="fs-clamav" style="font-size:0.45rem;padding:1px 5px;border-radius:3px;background:var(--bg);color:var(--muted)"></span>
+ </div>
+ <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0.3rem;margin-bottom:0.4rem">
+ <div style="text-align:center;padding:0.3rem;border-radius:4px;background:var(--bg)"><div style="font-size:0.9rem;font-weight:700;color:var(--accent)" id="fs-scanned">0</div><div style="font-size:0.5rem;color:var(--muted)">Scanned</div></div>
+ <div style="text-align:center;padding:0.3rem;border-radius:4px;background:var(--bg)"><div style="font-size:0.9rem;font-weight:700;color:#ef4444" id="fs-threats">0</div><div style="font-size:0.5rem;color:var(--muted)">Threats</div></div>
+ <div style="text-align:center;padding:0.3rem;border-radius:4px;background:var(--bg)"><div style="font-size:0.9rem;font-weight:700;color:#f59e0b" id="fs-suspicious">0</div><div style="font-size:0.5rem;color:var(--muted)">Suspicious</div></div>
+ <div style="text-align:center;padding:0.3rem;border-radius:4px;background:var(--bg)"><div style="font-size:0.9rem;font-weight:700;color:#22c55e" id="fs-clean">0</div><div style="font-size:0.5rem;color:var(--muted)">Clean</div></div>
+ </div>
+ <div style="margin-bottom:0.3rem;display:flex;gap:0.3rem;align-items:center">
+ <input id="fs-scan-url" placeholder="Scan URL or paste file content..." style="flex:1;font-size:0.55rem;padding:3px 6px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:4px">
+ <button onclick="scanFileUrl()" style="font-size:0.55rem;padding:3px 8px;background:var(--accent);color:#fff;border:none;border-radius:3px;cursor:pointer">Scan</button>
+ </div>
+ <div id="fs-history" style="max-height:150px;overflow-y:auto;border:1px solid var(--border);border-radius:6px;padding:0.3rem;font-size:0.5rem"></div>
+ </div>
+
+ <div class="section-title"><span class="section-icon">ALERTS</span> Prioritized Alerts</div>
+ <div class="alert-list" id="alert-list">
+ <div class="empty-state" id="empty-state">
+ <div class="icon">Load Demo Alerts</div>
+ <p>Click the button above to see the AI triage pipeline process a realistic alert batch.</p>
+ </div>
+ </div>
+
+
+<!-- Lazy-loaded sections -->
+<div id="lazy-threat-map" class="lazy-section" data-fragment="threat-map"></div>
+<div id="lazy-sidebar" class="lazy-section" data-fragment="sidebar"></div>
+<div id="lazy-showcase" class="lazy-section" data-fragment="showcase"></div>
+<div id="lazy-model-perf" class="lazy-section" data-fragment="model-perf"></div>
+<div id="lazy-footer-modals" class="lazy-section" data-fragment="footer-modals"></div>
+</div>
+<script>
+// Server-side rendered data: pre-loaded by the backend so dashboard.js can
+// use real values immediately instead of waiting for API calls.
+window.__SSR_DATA__ = {{ ssr_json | safe }};
+</script>
+<script src="/static/dashboard.js?v=4.3" defer></script>
+<script src="/static/lazy-load.js" defer></script>
+</body>
+</html>

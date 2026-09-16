@@ -1,0 +1,76 @@
+#!/bin/sh
+# ============================================================
+# SOC with AI — Post-Commit Hook (commit audit trail)
+# Appends one line per commit to an audit log:
+#
+#   [timestamp] author <email> (short-hash) subject
+#
+# Default log:     .git/commit-audit.log   (never dirties the working tree)
+# Override with:   SOC_COMMIT_AUDIT_LOG=/path/to/commits.log
+#                  (absolute, or relative to the repository root)
+#
+# Install:  python scripts/install_git_hooks.py
+#           (or: cp .githooks/post-commit .git/hooks/post-commit && chmod +x ...)
+# ============================================================
+
+# Post-commit hooks cannot change the result of a commit, but stay
+# defensive: never let a logging failure produce scary output.
+
+# Self-sync: refresh every installed hook from .githooks/ (post-commit
+# itself is already running, so --exclude keeps it untouched). A failure
+# here must not affect the just-made commit, so stay silent and exit 0
+# regardless.
+python scripts/install_git_hooks.py --exclude post-commit >/dev/null 2>&1 || true
+
+# ------------------------------------------------------------------
+# Resolve audit file location
+# ------------------------------------------------------------------
+AUDIT_FILE="${SOC_COMMIT_AUDIT_LOG:-}"
+if [ -z "$AUDIT_FILE" ]; then
+    top=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+    AUDIT_FILE="${top}/data/audit/commits.log"
+else
+    # Normalize a Windows drive prefix written with a backslash
+    # (C:\... -> C:/...). Hooks spawned by Git on Windows already see
+    # C:/... (Git rewrites POSIX /c/... env values into that form), and
+    # POSIX paths start with '/', so after normalization the two case
+    # branches below cover every absolute form.
+    AUDIT_FILE=$(printf '%s\n' "$AUDIT_FILE" | sed 's/^\([A-Za-z]\):\\/\1:\//')
+    case "$AUDIT_FILE" in
+        /*|[A-Za-z]:/*) ;;
+        *)
+            top=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+            AUDIT_FILE="${top}/${AUDIT_FILE}"
+            ;;
+    esac
+fi
+
+# ------------------------------------------------------------------
+# Gather commit facts (fall back quietly if this is not a commit)
+# ------------------------------------------------------------------
+ts=$(git log -1 --format=%cI 2>/dev/null)            || exit 0
+author=$(git log -1 --format='%an <%ae>' 2>/dev/null) || exit 0
+hash=$(git log -1 --format=%h 2>/dev/null)            || exit 0
+subject=$(git log -1 --format=%s 2>/dev/null)
+[ -z "$subject" ] && subject="(no subject)"
+
+LOG_LINE="[${ts}] ${author} (${hash}) ${subject}"
+
+# ------------------------------------------------------------------
+# Append to the audit trail
+# ------------------------------------------------------------------
+dir=$(dirname "$AUDIT_FILE")
+if [ ! -d "$dir" ]; then
+    mkdir -p "$dir" 2>/dev/null || {
+        echo "post-commit: cannot create $dir" >&2
+        exit 0
+    }
+fi
+
+printf '%s\n' "$LOG_LINE" >> "$AUDIT_FILE" 2>/dev/null || {
+    echo "post-commit: cannot write $AUDIT_FILE" >&2
+    exit 0
+}
+
+exit 0
+

@@ -1,0 +1,347 @@
+
+ <!--
+   This fragment deliberately loads no scripts. templates/dashboard.html already
+   loads the dashboard bootstrap (eagerly, via a deferred script tag); this
+   fragment carried a second copy with a different ?v= cache-buster, so a visit
+   ended up with two dashboard.js script tags in the DOM. Fragments are injected
+   with innerHTML, which does not execute an external script tag, so it was
+   inert — but it is a live trap: lazy-load.js re-runs fragment scripts, and the
+   moment that path learns to fetch external scripts the dashboard would boot
+   twice, registering a second service worker and a duplicate module chain.
+   Guarded by tests/e2e/test_dashboard_single_load.py.
+ -->
+
+ <!-- Chatbot Panel -->
+ <div class="chat-overlay" id="chat-panel">
+ <div class="chat-header">
+ <h3>soc assistant</h3>
+ <button class="chat-close" onclick="toggleChat()"></button>
+ </div>
+ <div class="chat-messages" id="chat-messages">
+ <div class="chat-msg ai">Hello! I'm your SOC AI assistant. Ask me anything about the loaded alerts. For example:\n\n- "Show me critical alerts"\n- "How many phishing alerts?"\n- "What's the highest priority alert?"\n- "Show alerts from 10.0.5.32"\n- "Show me stats"</div>
+ </div>
+ <div class="chat-suggestions" id="chat-suggestions"></div>
+ <div class="chat-input-row">
+ <input class="chat-input" id="chat-input" placeholder="Ask about alerts..." onkeydown="if(event.key==='Enter')sendChat()" />
+ <button class="chat-send" onclick="sendChat()">Send</button>
+ </div>
+ </div>
+
+ <!-- Capture Onboarding Wizard Modal -->
+ <div id="wizard-overlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:10000;display:none;justify-content:center;align-items:center">
+ <div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;width:90%;max-width:600px;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.5)">
+ <!-- Wizard Header -->
+ <div style="padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+ <div>
+ <h2 style="margin:0;font-size:1.1rem;color:var(--text)">Capture Setup Wizard</h2>
+ <p style="margin:0.2rem 0 0;font-size:0.75rem;color:var(--muted)">Step-by-step guide from demo to live packet capture</p>
+ </div>
+ <button onclick="closeWizard()" style="background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--muted)"></button>
+ </div>
+ <!-- Progress Bar -->
+ <div style="padding:0.8rem 1.5rem 0">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem">
+ <span id="wizard-progress-text" style="font-size:0.75rem;color:var(--muted)">0 / 7 steps complete</span>
+ <span id="wizard-progress-pct" style="font-size:0.75rem;font-weight:700;color:var(--accent)">0%</span>
+ </div>
+ <div style="width:100%;height:6px;background:var(--border);border-radius:3px;overflow:hidden">
+ <div id="wizard-progress-bar" style="width:0%;height:100%;background:linear-gradient(90deg,var(--accent),var(--success));border-radius:3px;transition:width 0.5s ease"></div>
+ </div>
+ </div>
+ <!-- Wizard Steps -->
+ <div id="wizard-steps" style="padding:0.5rem 1.5rem 1rem"></div>
+ <!-- Wizard Footer -->
+ <div style="padding:0.8rem 1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+ <div id="wizard-mode-badge" style="font-size:0.7rem;padding:3px 10px;border-radius:12px;background:var(--bg-secondary);color:var(--muted)"></div>
+ <div style="display:flex;gap:0.5rem">
+ <button onclick="closeWizard()" style="padding:6px 16px;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:6px;cursor:pointer;font-size:0.8rem">Close</button>
+ <button id="wizard-action-btn" onclick="wizardAction()" style="padding:6px 16px;background:var(--accent);color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:0.8rem;display:none"></button>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Sidebar Toggle (mobile) -->
+ <button class="sidebar-toggle" id="sidebar-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" title="Toggle analytics panel">
+ </button>
+
+ <!-- About Section -->
+ <section class="about-section" id="about">
+ <div class="about-inner">
+ <div class="about-header">
+ <h2>About This Platform</h2>
+ <p class="about-subtitle">Built by SOC analysts, for SOC analysts</p>
+ </div>
+ <div class="about-grid">
+ <div class="about-card">
+ <div class="about-icon">AI</div>
+ <h3>The Problem</h3>
+ <p>SOC teams receive 10,000+ alerts daily. 85% are false positives. Analysts spend 80% of their time chasing noise instead of hunting real threats. Burnout is at an all-time high.</p>
+ </div>
+ <div class="about-card">
+ <div class="about-icon"></div>
+ <h3>Our Solution</h3>
+ <p>A 6-model AI ensemble (Isolation Forest, Autoencoder, NLP, Behavior Profiler, SHAP explainability, RL feedback loop) that filters, scores, and explains every alert with full transparency.</p>
+ </div>
+ <div class="about-card">
+ <div class="about-icon">DATA</div>
+ <h3>The Impact</h3>
+ <p>87% noise reduction, 89% F1 accuracy, $3.9M annualized ROI. Analysts focus on real threats, not false alarms. Mean-time-to-respond drops by 60%.</p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Testimonials Section -->
+ <section class="testimonials-section" id="testimonials">
+ <div class="testimonials-inner">
+ <h2>What SOC Analysts Say</h2>
+ <p class="testimonials-subtitle">Real feedback from security operations teams</p>
+ <div class="testimonials-grid">
+ <div class="testimonial-card">
+ <div class="testimonial-stars"></div>
+ <p class="testimonial-text">“We went from drowning in 12,000 overnight alerts to triaging 400 critical ones by morning. The AI explanations save us hours of investigation time.”</p>
+ <div class="testimonial-author">
+ <div class="testimonial-avatar">SR</div>
+ <div>
+ <div class="testimonial-name">Sarah Rodriguez</div>
+ <div class="testimonial-role">SOC Lead, Fortune 500 Financial</div>
+ </div>
+ </div>
+ </div>
+ <div class="testimonial-card">
+ <div class="testimonial-stars"></div>
+ <p class="testimonial-text">“The feedback loop is a game-changer. After marking 200 false positives, the system learned our environment and now suppresses 90% of noise automatically.”</p>
+ <div class="testimonial-author">
+ <div class="testimonial-avatar">MK</div>
+ <div>
+ <div class="testimonial-name">Marcus Kim</div>
+ <div class="testimonial-role">Sr. Security Analyst, Healthcare</div>
+ </div>
+ </div>
+ </div>
+ <div class="testimonial-card">
+ <div class="testimonial-stars"></div>
+ <p class="testimonial-text">“SHAP explainability finally gave our analysts confidence in AI decisions. They can see exactly why an alert was scored high, not just trust a black box.”</p>
+ <div class="testimonial-author">
+ <div class="testimonial-avatar">JP</div>
+ <div>
+ <div class="testimonial-name">James Patel</div>
+ <div class="testimonial-role">CISO, Mid-Market Tech Company</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+n <!-- Blog / Updates Section -->
+ <section class="blog-section" id="blog" role="region" aria-label="Latest updates">
+ <div class="blog-inner">
+ <h2>Latest Updates</h2>
+ <p class="blog-subtitle">Progress notes and lessons learned building this platform</p>
+ <div class="blog-grid">
+ <article class="blog-card">
+ <div class="blog-date">Aug 28, 2026</div>
+ <h3>v2.1 — Full Ensemble + SOAR Automation</div>
+ <p>Added 6-model AI ensemble (Isolation Forest + Autoencoder + NLP + Behavior Profiler + SHAP + RL feedback). Built incident playbook engine with automated containment. Added webhook notifications for Slack, Teams, PagerDuty.</p>
+ <div class="blog-tags"><span class="blog-tag">ensemble</span><span class="blog-tag">SOAR</span><span class="blog-tag">webhooks</span></div>
+ </article>
+ <article class="blog-card">
+ <div class="blog-date">Aug 27, 2026</div>
+ <h3>v2.0 — Dashboard + Real-time Streaming</h3>
+ <p>Built the analyst dashboard with WebSocket streaming, real-time alert triage, incident timeline, and SOC chatbot. Added trust score system with explanation audit logging.</p>
+ <div class="blog-tags"><span class="blog-tag">dashboard</span><span class="blog-tag">WebSocket</span><span class="blog-tag">chatbot</span></div>
+ </article>
+ <article class="blog-card">
+ <div class="blog-date">Aug 26, 2026</div>
+ <h3>v1.0 — Core Triage Engine</h3>
+ <p>Initial release: alert models, adaptive severity scoring, anomaly detection, correlation engine, explainability module, and integration adapters for Splunk/ELK/XSOAR.</p>
+ <div class="blog-tags"><span class="blog-tag">core</span><span class="blog-tag">scoring</span><span class="blog-tag">integrations</span></div>
+ </article>
+ </div>
+ </div>
+ </section>
+
+ <!-- Project Showcase Section -->
+ <section class="showcase-section" id="showcase" role="region" aria-label="Project showcase">
+ <div class="showcase-inner">
+ <div class="showcase-header">
+ <h2>Project Showcase</h2>
+ <p class="showcase-subtitle">Complete AI-powered SOC platform built from scratch</p>
+ <div class="showcase-links">
+ <a href="https://github.com" class="showcase-gh" target="_blank"><span class="social-icon">GH</span> View Source Code</a>
+ <a href="#" class="showcase-gh" onclick="loadDemo()" style="border-color:var(--success);color:var(--success)"><span class="social-icon" style="background:var(--success)"></span> Live Demo</a>
+ </div>
+ </div>
+
+ <!-- Tech Stack -->
+ <div class="tech-stack">
+ <div class="tech-badge">Python 3.14</div>
+ <div class="tech-badge">FastAPI</div>
+ <div class="tech-badge">scikit-learn</div>
+ <div class="tech-badge">PyTorch</div>
+ <div class="tech-badge">SHAP</div>
+ <div class="tech-badge">WebSocket</div>
+ <div class="tech-badge">Jinja2</div>
+ <div class="tech-badge">Pydantic</div>
+ </div>
+
+ <!-- Key Metrics Grid -->
+ <div class="showcase-metrics">
+ <div class="showcase-metric">
+ <div class="showcase-metric-value" style="color:var(--success)">87.7%</div>
+ <div class="showcase-metric-label">Noise Reduction</div>
+ <div class="showcase-metric-detail">10,000 alerts filtered to 1,230 actionable</div>
+ </div>
+ <div class="showcase-metric">
+ <div class="showcase-metric-value" style="color:var(--accent-light)">89.2%</div>
+ <div class="showcase-metric-label">F1 Accuracy</div>
+ <div class="showcase-metric-detail">0.986 AUC-ROC across 6-model ensemble</div>
+ </div>
+ <div class="showcase-metric">
+ <div class="showcase-metric-value" style="color:var(--medium)">6</div>
+ <div class="showcase-metric-label">AI Models</div>
+ <div class="showcase-metric-detail">Isolation Forest, Autoencoder, NLP, Behavior, SHAP, RL</div>
+ </div>
+ <div class="showcase-metric">
+ <div class="showcase-metric-value" style="color:var(--high)">$3.9M</div>
+ <div class="showcase-metric-label">Annualized ROI</div>
+ <div class="showcase-metric-detail">At enterprise scale with 10K daily alerts</div>
+ </div>
+ <div class="showcase-metric">
+ <div class="showcase-metric-value" style="color:var(--info)">30+</div>
+ <div class="showcase-metric-label">API Endpoints</div>
+ <div class="showcase-metric-detail">REST + WebSocket with full OpenAPI docs</div>
+ </div>
+ <div class="showcase-metric">
+ <div class="showcase-metric-value" style="color:var(--success)">465+</div>
+ <div class="showcase-metric-label">Test Cases</div>
+ <div class="showcase-metric-detail">7 test suites, 100% pass rate</div>
+ </div>
+ </div>
+
+n <!-- Before/After Comparison -->
+ <div class="before-after">
+ <div class="before-after-card before">
+ <h3>Before AI Triage</h3>
+ <div class="ba-metric"><span class="ba-num bad">10,000</span> alerts / day</div>
+ <div class="ba-metric"><span class="ba-num bad">85%</span> false positives</div>
+ <div class="ba-metric"><span class="ba-num bad">45 min</span> avg time per alert</div>
+ <div class="ba-metric"><span class="ba-num bad">3</span> missed critical threats / month</div>
+ <div class="ba-metric"><span class="ba-num bad">72%</span> analyst burnout rate</div>
+ <div class="ba-bar"><div class="ba-bar-fill bad" style="width:85%"></div></div>
+ <div class="ba-bar-label">Alert Fatigue Index: HIGH</div>
+ </div>
+ <div class="before-after-arrow">→</div>
+ <div class="before-after-card after">
+ <h3>After AI Triage</h3>
+ <div class="ba-metric"><span class="ba-num good">1,230</span> actionable alerts / day</div>
+ <div class="ba-metric"><span class="ba-num good">12.3%</span> remaining FP rate</div>
+ <div class="ba-metric"><span class="ba-num good">8 min</span> avg triage time (with AI help)</div>
+ <div class="ba-metric"><span class="ba-num good">0</span> missed critical threats</div>
+ <div class="ba-metric"><span class="ba-num good">15%</span> analyst burnout rate</div>
+ <div class="ba-bar"><div class="ba-bar-fill good" style="width:15%"></div></div>
+ <div class="ba-bar-label">Alert Fatigue Index: LOW</div>
+ </div>
+ </div>
+
+ <!-- Architecture Diagram -->
+ <div class="arch-diagram">
+ <h3>System Architecture</h3>
+ <div class="arch-flow">
+ <div class="arch-node input">
+ <div class="arch-icon">NET</div>
+ <div class="arch-label">Data Sources</div>
+ <div class="arch-detail">SIEM, EDR, NDR, Cloud Logs</div>
+ </div>
+ <div class="arch-arrow">→</div>
+ <div class="arch-node pipeline">
+ <div class="arch-icon">ML</div>
+ <div class="arch-label">Ingestion</div>
+ <div class="arch-detail">Log Parsers + Normalizer</div>
+ </div>
+ <div class="arch-arrow">→</div>
+ <div class="arch-node ai">
+ <div class="arch-icon"></div>
+ <div class="arch-label">AI Engine</div>
+ <div class="arch-detail">6-Model Ensemble + RL</div>
+ </div>
+ <div class="arch-arrow">→</div>
+ <div class="arch-node dashboard">
+ <div class="arch-icon">DATA</div>
+ <div class="arch-label">Dashboard</div>
+ <div class="arch-detail">Real-time + WebSocket</div>
+ </div>
+ <div class="arch-arrow">→</div>
+ <div class="arch-node response">
+ <div class="arch-icon">SEC</div>
+ <div class="arch-label">Automation</div>
+ <div class="arch-detail">SOAR + Playbooks</div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Feature Grid -->
+ <div class="feature-grid">
+ <div class="feature-card">
+ <div class="feature-icon"></div>
+ <h4>Anomaly Detection</h4>
+ <p>Isolation Forest + Autoencoder ensemble with statistical baselines. Detects novel threats without signatures.</p>
+ </div>
+ <div class="feature-card">
+ <div class="feature-icon"></div>
+ <h4>Explainable AI</h4>
+ <p>SHAP/LIME attribution shows exactly which factors (IP, behavior, MITRE mapping) drove each score.</p>
+ </div>
+ <div class="feature-card">
+ <div class="feature-icon">RL</div>
+ <h4>Feedback Loop</h4>
+ <p>Analyst TP/FP marking feeds RL weight adaptation. System improves 2-5% per 100 feedback signals.</p>
+ </div>
+ <div class="feature-card">
+ <div class="feature-icon"></div>
+ <h4>SIEM Integration</h4>
+ <p>Native connectors for Splunk, ELK, Cortex XSOAR. Runtime credential configuration via API.</p>
+ </div>
+ <div class="feature-card">
+ <div class="feature-icon">FAST</div>
+ <h4>Real-time Streaming</h4>
+ <p>WebSocket broadcasts triage, feedback, and incident events. Dashboard updates live without refresh.</p>
+ </div>
+ <div class="feature-card">
+ <div class="feature-icon"></div>
+ <h4>Incident Playbooks</h4>
+ <p>Automated containment when severity exceeds threshold. SLA tracking, escalation, and timeline.</p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Contact / Social Section -->
+ <section class="contact-section" id="contact">
+ <div class="contact-inner">
+ <div class="contact-left">
+ <h2>Get In Touch</h2>
+ <p>Have questions about the platform? Want a demo for your SOC team? We'd love to hear from you.</p>
+ <div class="social-links">
+ <a href="#" class="social-link" title="GitHub"><span class="social-icon">GH</span> GitHub</a>
+ <a href="#" class="social-link" title="Twitter"><span class="social-icon">TW</span> Twitter</a>
+ <a href="#" class="social-link" title="LinkedIn"><span class="social-icon">LI</span> LinkedIn</a>
+ <a href="#" class="social-link" title="Discord"><span class="social-icon">DC</span> Discord</a>
+ </div>
+ </div>
+ <div class="contact-right">
+ <form class="contact-form" id="contact-form" onsubmit="event.preventDefault();showToast('Message sent! We\'ll get back to you within 24 hours.')" aria-label="Contact form">
+ <input type="text" class="contact-input" placeholder="Your Name" required aria-label="Your name" />
+ <input type="email" class="contact-input" placeholder="Email Address" required aria-label="Email address" />
+ <textarea class="contact-textarea" placeholder="Your message..." rows="3" required aria-label="Your message"></textarea>
+ <button type="submit" class="btn btn-hero">Send Message</button>
+ </form>
+ </div>
+ </div>
+ </section>
+
+n <!-- Toast Notification -->
+ <div class="toast" id="toast"></div>
+

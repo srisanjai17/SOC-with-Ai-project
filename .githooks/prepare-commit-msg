@@ -1,0 +1,137 @@
+#!/bin/sh
+# ============================================================
+# SOC with AI — Prepare-Commit-Msg Hook (type pre-fill)
+# Pre-fills the commit message editor with a Conventional Commits
+# type derived from the current branch name, so `feat/rate-limits`
+# opens the editor as:
+#
+#     feat:
+#
+# Only fires when Git launches an editor — i.e. source is `message`
+# (git commit / git merge) and the template file is still empty —
+# so `git commit -m`, cherry-picks, squash merges and `git commit
+# --amend` are never touched.
+#
+# Branch → type+scope mapping (first match wins):
+#     <type>/* or <type>-*   →  <type>(<slug>):  e.g. feat/api → feat(api):
+#     <type>_<n>-<slug>      →  <type>(<slug>):  e.g. feat_123-desc → feat(desc):
+#     issue-<n>-... , i<n>-  →  fix:             ticket-style branches (no scope)
+#     hotfix/*               →  fix(<slug>):     e.g. hotfix/db → fix(db):
+#     anything else          →  feat:            the safe default
+#
+# Rules are loaded from commitlint.config.json (shared with the
+# commit-msg hook and the CI commits job); the built-in defaults
+# apply when the file is missing or unreadable.
+#
+# Opt out per commit:      git commit --no-verify
+# Opt out permanently:     git config soc.prepareCommitMsg.disable true
+#
+# Install:  python scripts/install_git_hooks.py
+# ============================================================
+
+# ------------------------------------------------------------------
+# Respect the per-repo opt-out
+# ------------------------------------------------------------------
+disable=$(git config --get soc.prepareCommitMsg.disable 2>/dev/null)
+[ "$disable" = "true" ] && exit 0
+
+MSG_FILE="$1"
+# Git's argument order: $1 = message file, $2 = source (message | template |
+# merge | squash | commit), $3 = commit sha (only for source=commit). The
+# default covers direct invocation (tests), which may pass just the file.
+SOURCE="${2:-message}"
+
+if [ -z "$MSG_FILE" ] || [ "$SOURCE" != "message" ]; then
+    exit 0
+fi
+
+# ------------------------------------------------------------------
+# Shared rule-set (types come from commitlint.config.json when present)
+# ------------------------------------------------------------------
+DEFAULT_TYPES="feat fix docs style refactor perf test build ci chore revert security"
+TYPES="$DEFAULT_TYPES"
+if command -v python >/dev/null 2>&1; then
+    loaded=$(python -c "
+import json
+try:
+    print(' '.join(json.load(open('commitlint.config.json', encoding='utf-8'))['types']))
+except Exception:
+    print('$DEFAULT_TYPES')
+" 2>/dev/null)
+    [ -n "$loaded" ] && TYPES="$loaded"
+fi
+
+# ------------------------------------------------------------------
+# Leave the file alone if the user/template already has real content
+# (-m, -F, --amend, editor re-entry). Comment-prefixed template lines
+# (Git's default '# Please enter...' scaffold) do NOT count as content.
+# ------------------------------------------------------------------
+if grep -qEv '^(#|$)' "$MSG_FILE" 2>/dev/null; then
+    exit 0
+fi
+
+# ------------------------------------------------------------------
+# Derive the type from the branch name
+# ------------------------------------------------------------------
+branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null) || exit 0
+[ -z "$branch" ] && exit 0   # detached HEAD — nothing to infer from
+
+# Known type prefix wins, first match in rule order.
+TYPE=""
+slug=""
+for t in $TYPES; do
+    case "$branch" in
+        "$t"/*)
+            # feat/api-ratelimits -> slug = api-ratelimits
+            slug="${branch#"$t"/}"
+            TYPE="$t"
+            prefix="$t: "
+            break
+            ;;
+        "$t"-*)
+            # feat-api-ratelimits -> slug = api-ratelimits
+            slug="${branch#"$t"-}"
+            TYPE="$t"
+            prefix="$t: "
+            break
+            ;;
+        "$t"_*)
+            # feat_123-desc -> slug = 123-desc -> 123 skipped -> desc
+            slug="${branch#"$t"_}"
+            # Skip number+dash prefix: feat_123-desc -> desc
+            case "$slug" in [0-9]*-*) slug="${slug#*-}" ;; esac
+            TYPE="$t"
+            prefix="$t: "
+            break
+            ;;
+    esac
+done
+
+# No known prefix? Fall back to ticket-style and hotfix conventions.
+if [ -z "$prefix" ]; then
+    case "$branch" in
+        issue-[0-9]*|i[0-9]*-*) prefix="fix: "; TYPE="fix" ;;
+        hotfix*)
+            TYPE="fix"
+            prefix="fix: "
+            slug="${branch#hotfix}"
+            case "$slug" in /*) slug="${slug#/}" ;; esac
+            case "$slug" in -*) slug="${slug#-}" ;; esac
+            ;;
+        *)  prefix="feat: "; TYPE="feat" ;;
+    esac
+fi
+
+# Append scope if slug is non-empty.
+# Strip leading digits/underscores (feat_123-desc -> desc), then take the
+# first hyphen-separated word so feat/api-ratelimits -> feat(api):.
+if [ -n "$slug" ]; then
+    clean="$(printf '%s' "$slug" | sed 's/^[0-9_-]*//' | cut -d'-' -f1)"
+    [ -n "$clean" ] && prefix="$TYPE($clean): "
+fi
+
+# Pre-fill the type, keeping Git's comment scaffold below so the
+# editor still shows status help.
+printf '%s\n' "$prefix" | cat - "$MSG_FILE" > "${MSG_FILE}.soc-pcm" \
+    && mv "${MSG_FILE}.soc-pcm" "$MSG_FILE"
+exit 0

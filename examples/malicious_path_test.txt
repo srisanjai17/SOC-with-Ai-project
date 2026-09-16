@@ -1,0 +1,1 @@
+Attempting ../../ escape should be rejected by safe_path().

@@ -1,0 +1,307 @@
+# ═══════════════════════════════════════════════════════════════════
+# SOC with AI — CI/CD Pipeline
+# ═══════════════════════════════════════════════════════════════════
+# Triggers: push to main/dev, pull requests to main
+# Stages:   lint → test → build → publish → deploy
+#
+# Note: the OpenAPI docs gate (README.md + docs/api/ drift) lives in
+# docs.yml, not here — this workflow's push trigger ignores "**.md" and
+# "docs/**", so a docs-only push would never reach it.
+# ═══════════════════════════════════════════════════════════════════
+
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - ".gitignore"
+  pull_request:
+    branches: [main]
+
+env:
+  PYTHON_VERSION: "3.12"
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+# Cancel in-progress runs for same branch/PR
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ── Stage 1: Code Quality ────────────────────────────────────────
+  lint:
+    name: Code Quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install linting tools
+        run: pip install ruff mypy
+
+      - name: Ruff lint
+        run: ruff check src/ --select E,F,W --ignore E501,E741,F841,F811
+        continue-on-error: true
+
+      - name: Syntax check all Python files
+        run: |
+          find src/ -name "*.py" -exec python -m py_compile {} \;
+          echo "All Python files compile successfully"
+
+      - name: YAML lint
+        run: |
+          pip install yamllint
+          yamllint -d relaxed .github/workflows/ci.yml
+
+      - name: Verify git hooks install cleanly
+        run: |
+          echo "Verifying git hooks installation..."
+          python scripts/install_git_hooks.py
+          echo "Git hooks installed successfully"
+          # Verify hooks are in place
+          ls -la .git/hooks/pre-commit .git/hooks/commit-msg .git/hooks/post-merge 2>/dev/null || true
+          echo "Hook files verified"
+
+  # ── Stage 2: Unit Tests ─────────────────────────────────────────
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest pytest-cov httpx
+
+      - name: Run test suite
+        run: |
+          python -m pytest tests/ \
+            -q \
+            --tb=short \
+            --cov=src \
+            --cov-report=term-missing \
+            --cov-report=xml:coverage.xml \
+            --junitxml=test-results.xml \
+            -x
+        env:
+          PYTHONIOENCODING: utf-8
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: |
+            test-results.xml
+            coverage.xml
+
+      - name: Upload coverage to PR
+        uses: actions/github-script@v7
+        if: github.event_name == 'pull_request'
+        with:
+          script: |
+            const fs = require('fs');
+            if (fs.existsSync('coverage.xml')) {
+              core.summary.addRaw('Coverage report uploaded as artifact.');
+              await core.summary.write();
+            }
+
+  # ── Stage 3: Docker Build ───────────────────────────────────────
+  build:
+    name: Docker Build
+    runs-on: ubuntu-latest
+    needs: test
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=pr
+            type=sha,prefix=
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push production image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          target: production
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          build-args: |
+            PYTHON_VERSION=${{ env.PYTHON_VERSION }}
+
+      - name: Build dev image (PR only)
+        if: github.event_name == 'pull_request'
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          target: dev
+          push: false
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:pr-${{ github.event.number }}
+          cache-from: type=gha
+
+      - name: Image size report
+        run: |
+          docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest || true
+          docker images ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }} --format "table {{.Repository}}:{{.Tag}}\t{{.Size}}\t{{.CreatedAt}}"
+
+  # ── Stage 4: Container Tests ───────────────────────────────────
+  container-test:
+    name: Container Smoke Tests
+    runs-on: ubuntu-latest
+    needs: build
+    services:
+      soc-container:
+        image: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+        ports:
+          - 8000:8000
+        options: >-
+          --health-cmd "curl -f http://localhost:8000/ || exit 1"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+          --health-start-period 15s
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install test dependencies
+        run: pip install pytest httpx
+
+      - name: Wait for container
+        run: |
+          echo "Waiting for container to be ready..."
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:8000/api/health > /dev/null 2>&1; then
+              echo "Container is ready!"
+              exit 0
+            fi
+            echo "Attempt $i/30..."
+            sleep 2
+          done
+          echo "Container failed to start"
+          docker compose logs
+          exit 1
+
+      - name: Run container smoke tests
+        run: |
+          python -m pytest tests/test_container_smoke.py \
+            -v \
+            --tb=short \
+            --junitxml=container-test-results.xml
+        env:
+          CONTAINER_URL: http://localhost:8000
+          PYTHONIOENCODING: utf-8
+
+      - name: Upload container test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: container-test-results
+          path: container-test-results.xml
+
+      - name: Container logs on failure
+        if: failure()
+        run: docker compose logs --tail=100
+
+  # ── Stage 5: Security Scan ──────────────────────────────────────
+  security:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    needs: [build, container-test]
+    if: github.event_name != 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+          format: table
+          exit-code: 1
+          ignore-unfixed: true
+          severity: CRITICAL,HIGH
+        continue-on-error: true
+
+      - name: Run Trivy (report only)
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+          format: sarif
+          output: trivy-results.sarif
+        continue-on-error: true
+
+      - name: Upload Trivy results
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: trivy-results.sarif
+        continue-on-error: true
+
+  # ── Stage 6: Deploy (manual trigger) ────────────────────────────
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    needs: [build, security]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    environment: production
+    steps:
+      - name: Deploy notification
+        run: |
+          echo "═══════════════════════════════════════════════════"
+          echo "  SOC with AI — Production Deployment Ready"
+          echo "═══════════════════════════════════════════════════"
+          echo ""
+          echo "  Image: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest"
+          echo "  Commit: ${{ github.sha }}"
+          echo ""
+          echo "  To deploy, run:"
+          echo "    docker compose -f docker-compose.prod.yml up -d"
+          echo ""
+          echo "  Or pull the latest image:"
+          echo "    docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest"
+          echo "═══════════════════════════════════════════════════"

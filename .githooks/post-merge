@@ -1,0 +1,14 @@
+#!/bin/sh
+# ============================================================
+# SOC with AI — Post-Merge Hook
+# Re-installs Git hooks after every pull/merge so they stay
+# current with the versioned .githooks/ directory.
+#
+# This ensures that after `git pull`, any new or updated hooks
+# in .githooks/ are copied into .git/hooks/ automatically.
+# ============================================================
+
+# Self-sync: install all hooks from .githooks/
+python scripts/install_git_hooks.py 2>/dev/null || true
+
+exit 0
