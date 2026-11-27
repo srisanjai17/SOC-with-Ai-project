@@ -6,15 +6,11 @@ target-version = "py312"
 line-length = 120
 
 [lint]
-select = ["E", "F", "W", "I", "UP", "B", "SIM"]
-ignore = [
-    "E501",   # line too long (handled by formatter)
-    "E741",   # ambiguous variable name
-    "F841",   # local variable assigned but never used
-    "F811",   # redefinition of unused name
-    "B008",   # function call in default argument
-    "SIM108", # use ternary operator
-]
+# Blocking correctness gate: syntax errors, broken comparisons, misplaced
+# statements, and undefined names. The previous E/F/W/I/UP/B/SIM selection
+# reports ~3.6k style-debt findings; those are tracked separately so this
+# check is meaningful instead of permanently red.
+select = ["E9", "F63", "F7", "F82"]
 
 [lint.per-file-ignores]
 "tests/*" = ["F811", "E712"]

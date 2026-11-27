@@ -1,0 +1,263 @@
+............................sss...............F......................... [  4%]
+........................................................................ [  8%]
+........................................................................ [ 12%]
+........................................................................ [ 16%]
+..................................................................FFF.FF [ 20%]
+FFF.FFFFF....F.......................................................... [ 24%]
+......EEEEEEEEEEEEEEEEEE..............FF................ss............F. [ 28%]
+FFFFFFFFF.....................F........F...............................F [ 32%]
+FFFF...................................................FFF.F...........F [ 36%]
+F..FFFFFF.F............................................................. [ 41%]
+....................................FFF.................F.............F. [ 45%]
+..F................F.F..F...F...............................F.........FF [ 49%]
+F..FFFFF...........sssssssssssssssssssssssssssssssssssss................ [ 53%]
+........................................................................ [ 57%]
+.F...................................................................... [ 61%]
+.F...................................................................... [ 65%]
+................................F....................................... [ 69%]
+...........................................................F............ [ 73%]
+..FFFF.FFFFFF.FFFF..FFFFFFF..F.......................................... [ 78%]
+........................................................................ [ 82%]
+........................................................................ [ 86%]
+...........................FFFFF.....xX.........FF...................... [ 90%]
+........................................................................ [ 94%]
+........................................................................ [ 98%]
+.........................                                                [100%]2026-11-20 17:03:47,961 | ERROR   | asyncio | Task was destroyed but it is pending!
+task: <Task pending name='Task-7408' coro=<ConnectionManager._heartbeat_loop() done, defined at C:\Users\SRISANJAI\Downloads\SOC project\src\api\ws_manager.py:198> wait_for=<Future pending cb=[Task.task_wakeup()]>>
+2026-11-20 17:03:47,961 | ERROR   | asyncio | Task was destroyed but it is pending!
+task: <Task pending name='Task-7416' coro=<ConnectionManager._heartbeat_loop() done, defined at C:\Users\SRISANJAI\Downloads\SOC project\src\api\ws_manager.py:198> wait_for=<Future pending cb=[Task.task_wakeup()]>>
+2026-11-20 17:03:47,962 | ERROR   | asyncio | Task was destroyed but it is pending!
+task: <Task pending name='Task-7423' coro=<ConnectionManager._heartbeat_loop() done, defined at C:\Users\SRISANJAI\Downloads\SOC project\src\api\ws_manager.py:198> wait_for=<Future pending cb=[Task.task_wakeup()]>>
+
+============================== warnings summary ===============================
+src\api\shared.py:140
+  C:\Users\SRISANJAI\Downloads\SOC project\src\api\shared.py:140: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+..\..\AppData\Roaming\Python\Python314\site-packages\fastapi\applications.py:4601
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\applications.py:4601: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID network_flows_api_network_flows_get for function network_flows at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\network.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID network_stats_api_network_stats_get for function network_stats at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\network.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID sensor_start_api_sensor_start_post for function sensor_start at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\network.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID sensor_stop_api_sensor_stop_post for function sensor_stop at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\network.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID phishing_stats_api_phishing_stats_get for function phishing_stats at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\ai.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID behavior_observe_api_behavior_observe_post for function behavior_observe at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\ai.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID behavior_signals_api_behavior_signals_get for function behavior_signals at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\ai.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID behavior_profile_api_behavior_profile__ip__get for function behavior_profile at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\ai.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID behavior_stats_api_behavior_stats_get for function behavior_stats at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\ai.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID threat_intel_stats_api_threat_intel_stats_get for function threat_intel_stats at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\security.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID threat_intel_lookup_api_threat_intel_lookup_post for function threat_intel_lookup at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\security.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID add_ioc_api_threat_intel_iocs_post for function add_ioc at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\security.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID enrich_alert_api_threat_intel_enrich_post for function enrich_alert at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\security.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID killchain_stats_api_killchain_stats_get for function killchain_stats at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\security.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID threat_intel_stats_api_threat_intel_stats_get for function threat_intel_stats at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\intelligence.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID add_ioc_api_threat_intel_iocs_post for function add_ioc at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\intelligence.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID hunt_stats_api_hunt_stats_get for function hunt_stats at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\hunting.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID list_playbooks_api_playbooks_get for function list_playbooks at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\hunting.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID dashboard__get for function dashboard at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routes.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_endpoints_contract.py::TestHealthEndpointsSmoke::test_all_endpoints_registered
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID login_page_login_get for function login_page at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routes.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_health_ssr_sync.py: 11 warnings
+tests/test_security.py: 2 warnings
+tests/test_ssr_accuracy.py: 35 warnings
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\starlette\templating.py:162: DeprecationWarning: The `name` is not the first parameter anymore. The first parameter should be the `Request` instance.
+  Replace `TemplateResponse(name, {"request": request})` by `TemplateResponse(request, name)`.
+    warnings.warn(
+
+tests/test_metrics_auth_required.py::test_metrics_accepts_dashboard_session
+tests/test_monitoring_auth.py::TestMetricsSessionAuth::test_session_cookie_auth
+tests/test_monitoring_auth.py::TestMetricsSessionAuth::test_expired_session_rejected
+  C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\starlette\testclient.py:451: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+    return super().request(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_attack_lines.py::TestIntelTicker::test_add_ioc_for_ticker
+FAILED tests/test_commit_msg_hook.py::TestValidTypes::test_accepts_type[style]
+FAILED tests/test_commit_msg_hook.py::TestValidTypes::test_accepts_type[refactor]
+FAILED tests/test_commit_msg_hook.py::TestValidTypes::test_accepts_type[perf]
+FAILED tests/test_commit_msg_hook.py::TestValidTypes::test_accepts_type[build]
+FAILED tests/test_commit_msg_hook.py::TestValidTypes::test_accepts_type[ci]
+FAILED tests/test_commit_msg_hook.py::TestValidTypes::test_accepts_type[chore]
+FAILED tests/test_commit_msg_hook.py::TestValidTypes::test_accepts_type[revert]
+FAILED tests/test_commit_msg_hook.py::TestValidTypes::test_accepts_type[security]
+FAILED tests/test_commit_msg_hook.py::TestScopes::test_scope_with_lowercase
+FAILED tests/test_commit_msg_hook.py::TestScopes::test_scope_with_digits - as...
+FAILED tests/test_commit_msg_hook.py::TestScopes::test_scope_with_hyphen - as...
+FAILED tests/test_commit_msg_hook.py::TestScopes::test_scope_with_underscore
+FAILED tests/test_commit_msg_hook.py::TestScopes::test_scope_with_mixed - ass...
+FAILED tests/test_commit_msg_hook.py::TestBreakingChanges::test_breaking_with_scope
+FAILED tests/test_dashboard_health.py::TestHealthyDashboard::test_threat_intel_probe_reports_iocs
+FAILED tests/test_dashboard_health.py::TestHealthyDashboard::test_threat_intel_probe_reachable_with_empty_engine
+FAILED tests/test_git_hooks.py::TestCommitMsgHook::test_accepts_valid_refactor
+FAILED tests/test_git_hooks.py::TestCommitMsgHook::test_accepts_valid_ci - as...
+FAILED tests/test_git_hooks.py::TestCommitMsgHook::test_accepts_valid_chore
+FAILED tests/test_git_hooks.py::TestCommitMsgHook::test_accepts_valid_perf - ...
+FAILED tests/test_git_hooks.py::TestCommitMsgHook::test_accepts_valid_style
+FAILED tests/test_git_hooks.py::TestCommitMsgHook::test_accepts_valid_build
+FAILED tests/test_git_hooks.py::TestCommitMsgHook::test_accepts_valid_revert
+FAILED tests/test_git_hooks.py::TestCommitMsgHook::test_accepts_valid_security
+FAILED tests/test_git_hooks.py::TestCommitMsgHook::test_accepts_breaking_change
+FAILED tests/test_git_hooks.py::TestCommitMsgHook::test_accepts_with_scope - ...
+FAILED tests/test_git_hooks.py::TestPrepareCommitMsgScope::test_fix_slash_infers_scope
+FAILED tests/test_git_hooks.py::TestPostCommitHook::test_creates_audit_log_entry
+FAILED tests/test_grafana_notifications.py::TestDockerComposeNotificationVars::test_grafana_has_slack_webhook_var
+FAILED tests/test_grafana_notifications.py::TestDockerComposeNotificationVars::test_grafana_has_pagerduty_key_var
+FAILED tests/test_grafana_notifications.py::TestDockerComposeNotificationVars::test_grafana_has_email_var
+FAILED tests/test_grafana_notifications.py::TestDockerComposeNotificationVars::test_grafana_has_webhook_url_var
+FAILED tests/test_grafana_notifications.py::TestDockerComposeNotificationVars::test_alerting_provisioning_mounted
+FAILED tests/test_health_ssr_sync.py::TestProbePresence::test_all_8_probes_present
+FAILED tests/test_health_ssr_sync.py::TestProbePresence::test_probe_count_matches_dashboard_grid
+FAILED tests/test_health_ssr_sync.py::TestProbePresence::test_probe_names_match_html_elements
+FAILED tests/test_health_ssr_sync.py::TestProbeElementMapping::test_js_mapping_element_ids_in_html
+FAILED tests/test_health_ssr_sync.py::TestProbeDetailStructure::test_offline_queue_has_required_fields
+FAILED tests/test_health_ssr_sync.py::TestSyncWithSubsystemState::test_watchdog_matches_api_stats
+FAILED tests/test_health_ssr_sync.py::TestHTMLStructureConsistency::test_health_panel_exists
+FAILED tests/test_health_ssr_sync.py::TestHTMLStructureConsistency::test_health_overall_element_exists
+FAILED tests/test_health_ssr_sync.py::TestHTMLStructureConsistency::test_health_grid_exists
+FAILED tests/test_health_ssr_sync.py::TestHTMLStructureConsistency::test_health_error_element_exists
+FAILED tests/test_health_ssr_sync.py::TestHTMLStructureConsistency::test_health_time_element_exists
+FAILED tests/test_health_ssr_sync.py::TestHTMLStructureConsistency::test_all_health_items_have_dot_class
+FAILED tests/test_health_ssr_sync.py::TestHealthCheckInterval::test_health_interval_in_html_script_tag
+FAILED tests/test_monitoring.py::TestMonitoringSummary::test_summary_numbers_are_floats
+FAILED tests/test_monitoring.py::TestMonitoringSummary::test_summary_uptime_is_populated
+FAILED tests/test_monitoring.py::TestMonitoringSummary::test_summary_memory_and_cpu_are_distinct_real_fields
+FAILED tests/test_monitoring_auth.py::TestDockerCompose::test_prometheus_has_api_key_env
+FAILED tests/test_monitoring_deep_health.py::TestProbeFailures::test_database_exception_degrades_overall
+FAILED tests/test_monitoring_deep_health.py::TestProbeFailures::test_error_message_is_truncated
+FAILED tests/test_monitoring_deep_health.py::TestWatchdogFailureModes::test_watchdog_get_devices_raises
+FAILED tests/test_monitoring_deep_health.py::TestAIClassifierFailureModes::test_classifier_not_trained
+FAILED tests/test_monitoring_full.py::TestHTTPMetricsMiddleware::test_non_api_path_not_recorded
+FAILED tests/test_monitoring_full.py::TestHTTPMetricsMiddleware::test_status_code_recorded_accurately
+FAILED tests/test_monitoring_full.py::TestGrafanaDashboard::test_has_required_panel_types
+FAILED tests/test_monitoring_full.py::TestPrometheusConfig::test_has_rule_files
+FAILED tests/test_monitoring_full.py::TestPrometheusConfig::test_has_alerting
+FAILED tests/test_monitoring_full.py::TestPrometheusConfig::test_alertmanager_target
+FAILED tests/test_monitoring_full.py::TestDockerComposeMonitoring::test_has_all_services
+FAILED tests/test_monitoring_full.py::TestDockerComposeMonitoring::test_prometheus_scrapes_soc
+FAILED tests/test_monitoring_full.py::TestDockerComposeMonitoring::test_grafana_provisions_datasource
+FAILED tests/test_monitoring_full.py::TestDockerComposeMonitoring::test_has_networks
+FAILED tests/test_monitoring_full.py::TestDockerComposeMonitoring::test_has_volumes
+FAILED tests/test_openapi_validation.py::TestEndpointCountMatchesRouteTable::test_endpoint_count_matches_route_table
+FAILED tests/test_readme_setup.py::test_pytest - AssertionError: pytest failed
+FAILED tests/test_security_audit.py::test_timing_safe_api_key_comparison - OS...
+FAILED tests/test_soc_lab.py::TestLabEngine::test_technique_coverage_from_runs_and_hunts
+FAILED tests/test_soc_lab.py::TestLabAPI::test_requires_authentication - asse...
+FAILED tests/test_soc_lab.py::TestLabAPI::test_list_scenarios - assert 404 ==...
+FAILED tests/test_soc_lab.py::TestLabAPI::test_scenario_detail_and_404 - Asse...
+FAILED tests/test_soc_lab.py::TestLabAPI::test_run_scenario - assert 404 == 200
+FAILED tests/test_soc_lab.py::TestLabAPI::test_run_validation_rejects_bad_intensity
+FAILED tests/test_soc_lab.py::TestLabAPI::test_runs_history - assert 404 == 200
+FAILED tests/test_soc_lab.py::TestLabAPI::test_coverage - assert 404 == 200
+FAILED tests/test_soc_lab.py::TestLabAPI::test_coverage_includes_technique_heatmap
+FAILED tests/test_soc_lab.py::TestLabAPI::test_stats - assert 404 == 200
+FAILED tests/test_soc_lab.py::TestLabAPI::test_exercise_flow - assert 404 == 200
+FAILED tests/test_soc_lab.py::TestLabAPI::test_reset_endpoint - assert 404 ==...
+FAILED tests/test_soc_lab.py::TestLabAPI::test_campaign_endpoint - assert 404...
+FAILED tests/test_soc_lab.py::TestLabAPI::test_task_endpoints_and_remediate
+FAILED tests/test_soc_lab.py::TestLabAPI::test_task_status_update_and_404 - K...
+FAILED tests/test_soc_lab.py::TestLabAPI::test_dashboard_registers_labs_lazy_section
+FAILED tests/test_soc_lab.py::TestLabAPI::test_run_broadcasts_remediation_when_tasks_created
+FAILED tests/test_soc_lab.py::TestLabAPI::test_task_status_broadcasts_update
+FAILED tests/test_soc_lab.py::TestLabAPI::test_exercise_grading_broadcasts_leaderboard
+FAILED tests/test_soc_lab.py::TestLabAPI::test_websocket_receives_lab_task_event
+FAILED tests/test_soc_lab.py::TestLabAPI::test_websocket_receives_leaderboard_after_grading
+FAILED tests/test_soc_lab.py::TestLabAPI::test_websocket_receives_task_update_event
+FAILED tests/test_soc_lab.py::TestRemediation::test_missed_stages_become_tasks_and_hunts
+FAILED tests/test_threat_intel.py::TestThreatIntelIOCs::test_add_ioc_returns_200
+FAILED tests/test_threat_intel.py::TestThreatIntelIOCs::test_add_ioc_response_structure
+FAILED tests/test_threat_intel.py::TestThreatIntelIOCs::test_add_ioc_with_tags
+FAILED tests/test_threat_intel.py::TestThreatIntelIOCs::test_add_domain_ioc
+FAILED tests/test_threat_intel.py::TestThreatIntelIOCs::test_add_hash_ioc - a...
+FAILED tests/test_threat_intel.py::TestThreatIntelIntegration::test_full_workflow
+FAILED tests/test_threat_intel.py::TestThreatIntelIntegration::test_multiple_ioc_types
+ERROR tests/test_container_smoke.py::TestContainerHealth::test_health_endpoint_returns_200
+ERROR tests/test_container_smoke.py::TestContainerHealth::test_health_endpoint_returns_healthy
+ERROR tests/test_container_smoke.py::TestContainerHealth::test_health_endpoint_has_components
+ERROR tests/test_container_smoke.py::TestContainerHealth::test_root_endpoint_returns_200
+ERROR tests/test_container_smoke.py::TestContainerAPI::test_openapi_schema_available
+ERROR tests/test_container_smoke.py::TestContainerAPI::test_openapi_has_endpoints
+ERROR tests/test_container_smoke.py::TestContainerAPI::test_auth_endpoint_accessible
+ERROR tests/test_container_smoke.py::TestContainerAPI::test_heatmap_endpoint_accessible
+ERROR tests/test_container_smoke.py::TestContainerAPI::test_threat_intel_endpoint_accessible
+ERROR tests/test_container_smoke.py::TestContainerStaticFiles::test_dashboard_css_accessible
+ERROR tests/test_container_smoke.py::TestContainerStaticFiles::test_dashboard_js_accessible
+ERROR tests/test_container_smoke.py::TestContainerStaticFiles::test_modules_directory_accessible
+ERROR tests/test_container_smoke.py::TestContainerWebSocket::test_websocket_endpoint_exists
+ERROR tests/test_container_smoke.py::TestContainerEnvironment::test_python_version_in_container
+ERROR tests/test_container_smoke.py::TestContainerEnvironment::test_data_directory_exists
+ERROR tests/test_container_smoke.py::TestContainerEnvironment::test_no_hardcoded_passwords_in_image
+ERROR tests/test_container_smoke.py::TestContainerPerformance::test_health_endpoint_responds_quickly
+ERROR tests/test_container_smoke.py::TestContainerPerformance::test_concurrent_requests_succeed
+99 failed, 1592 passed, 42 skipped, 1 xfailed, 1 xpassed, 73 warnings, 18 errors in 570.82s (0:09:30)

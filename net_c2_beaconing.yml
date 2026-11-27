@@ -1,0 +1,20 @@
+title: Periodic C2 Beaconing Pattern
+id: b2c3d4e5-3333-4aaa-8bbb-cccc00000003
+status: experimental
+description: Detects regular-interval outbound connections to a single rare destination — typical of C2 beacons.
+author: BlueDefense-AI
+date: 2026/10/20
+tags:
+  - attack.command_and_control
+  - attack.t1071.001
+logsource:
+  product: zeek
+  service: conn
+detection:
+  selection:
+    proto: tcp
+    conn_state: SF
+  condition: selection
+  # Aggregate at the SIEM: same id.orig_h -> id.resp_h/p, 20+ connections,
+  # inter-arrival CV < 0.1 (implement as Wazuh custom rule below or KQL query)
+level: medium

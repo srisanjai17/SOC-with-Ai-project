@@ -204,7 +204,7 @@ def _build_alerts(raw: list[dict]) -> list[Alert]:
     alerts = []
     for r in raw:
         meta = r.pop("metadata", {})
-        alerts.append(Alert(**r, metadata=AlertMetadata(**meta)))
+        alerts.append(Alert(**r, metadata=AlertMetadata(**meta), synthetic=True))
     return alerts
 
 

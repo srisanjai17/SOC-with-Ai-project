@@ -1,0 +1,26 @@
+title: Ransomware Mass File Rename / Encryption
+id: b2c3d4e5-1111-4aaa-8bbb-cccc00000001
+status: experimental
+description: Detects mass file renames with encryption-style extensions within a short window — high-fidelity ransomware signal.
+author: BlueDefense-AI
+date: 2026/10/20
+tags:
+  - attack.impact
+  - attack.t1486
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  selection_event:
+    EventID: 11  # file created (Sysmon)
+  selection_ext:
+    TargetFilename|endswith:
+      - '.locked'
+      - '.encrypted'
+      - '.lockbit'
+      - '.conti'
+      - '.ryuk'
+  condition: selection_event and selection_ext
+  timeframe: 60s
+  condition_agg: selection_event and selection_ext | count(TargetFilename) by Image > 100
+level: critical

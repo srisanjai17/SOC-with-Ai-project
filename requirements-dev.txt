@@ -15,5 +15,9 @@ pytest>=7.4.0
 pytest-cov>=4.1.0
 httpx>=0.25.0          # TestClient transport
 
+# Security gates (blocking in CI)
+bandit>=1.7.0
+pip-audit>=2.7.0
+
 # Browser E2E testing (Chromium is installed separately)
 playwright>=1.40.0

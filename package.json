@@ -6,9 +6,14 @@
   "scripts": {
     "dev": "node build.mjs",
     "build": "node build.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "reset-admin-password": "node reset_admin_password.mjs",
+    "lint": "echo 'No linter configured'"
   },
   "devDependencies": {
     "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "@clerk/nextjs": "^7.9.1"
   }
 }

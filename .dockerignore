@@ -2,11 +2,11 @@
 .git
 .gitignore
 
-# Editor / local scratch
+# Freebuff/IDE
+.freebuff
 .freebuff/
 .vscode
 .idea
-node_modules/
 *.swp
 *.swo
 

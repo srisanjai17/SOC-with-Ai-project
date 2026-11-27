@@ -1,0 +1,98 @@
+# ═══════════════════════════════════════════════════════════════════
+# SOC with AI — Hardened single-node deployment (Aegis pack)
+# Drop-in replacement for docker-compose.yml. Adds: non-root,
+# read-only rootfs, dropped capabilities, no-new-privileges, pid/mem
+# caps, secrets, and mounts the three Aegis files (no Dockerfile edit).
+#
+#   docker compose -f docker-compose.secure.yml up -d --build
+# ═══════════════════════════════════════════════════════════════════
+
+services:
+  soc:
+    build: .
+    image: soc-with-ai:aegis
+    container_name: soc-with-ai
+    restart: unless-stopped
+
+    # ── Sandbox ──────────────────────────────────────────────────
+    read_only: true
+    tmpfs:
+      - /tmp
+    user: "10001:10001"
+    cap_drop: ["ALL"]
+    security_opt:
+      - "no-new-privileges:true"
+    pids_limit: 512
+
+    ports:
+      - "8000:8000"
+
+    env_file:
+      - .env.production
+    environment:
+      - SOC_HOST=0.0.0.0
+      - SOC_PORT=8000
+      - SOC_HTTPS=1
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONIOENCODING=utf-8
+
+    secrets:
+      - soc_admin_password
+      - soc_secret_key
+
+    volumes:
+      - soc-data:/app/data
+      - soc-logs:/app/logs
+      # Aegis drop-ins (ro) — no Dockerfile change needed
+      - ./soc_security_enhancer.py:/app/soc_security_enhancer.py:ro
+      - ./soc_powerup.py:/app/soc_powerup.py:ro
+      - ./server_v2.py:/app/server_v2.py:ro
+      - ./config.yaml:/app/config.yaml:ro
+
+    command: ["python", "server_v2.py", "--host", "0.0.0.0", "--port", "8000"]
+
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request;urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: "2.0"
+        reservations:
+          memory: 512M
+          cpus: "0.5"
+
+  nginx:
+    image: nginx:alpine
+    container_name: soc-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      # - "443:443"
+    volumes:
+      - ./nginx.hardened.conf:/etc/nginx/nginx.conf:ro
+      # - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      soc:
+        condition: service_healthy
+
+volumes:
+  soc-data:
+  soc-logs:
+
+# Create these files before `up` (or let launch_production.sh do it):
+#   mkdir -p secrets && chmod 700 secrets
+#   openssl rand -hex 32 > secrets/soc_secret_key
+#   printf '%s' 'your-strong-admin-password' > secrets/soc_admin_password
+secrets:
+  soc_admin_password:
+    file: ./secrets/soc_admin_password
+  soc_secret_key:
+    file: ./secrets/soc_secret_key

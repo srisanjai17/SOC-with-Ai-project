@@ -4,6 +4,7 @@
 # This starts:
 #   - SOC API on :8002
 #   - Prometheus on :9090 (scrapes SOC every 15s)
+#   - Alertmanager on :9093 (routes Prometheus alerts)
 #   - Grafana on :3000 (pre-configured with SOC dashboard)
 #
 # Default Grafana login: admin / admin
@@ -25,19 +26,43 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
+    networks:
+      - soc-monitoring
 
   prometheus:
     image: prom/prometheus:v2.51.0
     ports:
       - "9090:9090"
+    environment:
+      - SOC_PROMETHEUS_API_KEY=${SOC_PROMETHEUS_API_KEY:-}
     volumes:
       - ./grafana/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts:/etc/prometheus/alerts:ro
+      - ./prometheus/rules:/etc/prometheus/rules:ro
       - prometheus-data:/prometheus
     command:
       - '--config.file=/etc/prometheus/prometheus.yml'
       - '--storage.tsdb.retention.time=30d'
       - '--web.enable-lifecycle'
     restart: unless-stopped
+    depends_on:
+      - alertmanager
+    networks:
+      - soc-monitoring
+
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    ports:
+      - "9093:9093"
+    volumes:
+      - ./grafana/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager-data:/alertmanager
+    command:
+      - '--config.file=/etc/alertmanager/alertmanager.yml'
+      - '--storage.path=/alertmanager'
+    restart: unless-stopped
+    networks:
+      - soc-monitoring
 
   grafana:
     image: grafana/grafana:10.4.1
@@ -47,19 +72,33 @@ services:
       - GF_SECURITY_ADMIN_USER=admin
       - GF_SECURITY_ADMIN_PASSWORD_FILE=/run/secrets/grafana_admin_password
       - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_CONTACTPOINTS_SLACK_WEBHOOK=${SOC_GRAFANA_SLACK_WEBHOOK:-}
+      - GF_CONTACTPOINTS_PAGERDUTY_KEY=${SOC_GRAFANA_PAGERDUTY_KEY:-}
+      - GF_CONTACTPOINTS_EMAIL_TO=${SOC_GRAFANA_EMAIL_TO:-}
+      - GF_CONTACTPOINTS_WEBHOOK_URL=${SOC_GRAFANA_WEBHOOK_URL:-}
     secrets:
       - grafana_admin_password
     volumes:
-      - ./grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/provisioning/alerting:/etc/grafana/provisioning/alerting:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
       - grafana-data:/var/lib/grafana
     restart: unless-stopped
     depends_on:
       - prometheus
+    networks:
+      - soc-monitoring
+
+networks:
+  soc-monitoring:
+    driver: bridge
 
 volumes:
   soc-data:
   prometheus-data:
   grafana-data:
+  alertmanager-data:
 
 secrets:
   grafana_admin_password:

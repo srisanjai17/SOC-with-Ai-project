@@ -1,0 +1,105 @@
+<!-- BlueDefense-AI custom detection rules (append to Wazuh local rules) -->
+<group name="bluedefense,">
+
+  <!-- Ransomware: mass rename + shadow copy deletion chain -->
+  <rule id="100200" level="12">
+    <if_sid>100201</if_sid>
+    <field name="win.eventdata.commandLine">vssadmin.*delete.*shadows|wmic.*shadowcopy.*delete</field>
+    <description>Possible ransomware: shadow copy deletion after mass file renames (T1490)</description>
+    <mitre><id>T1490</id><id>T1486</id></mitre>
+    <group>ransomware,impact,</group>
+  </rule>
+
+  <!-- Credential dumping: Sysmon EID 10 against lsass from unknown process -->
+  <rule id="100201" level="13">
+    <if_group>sysmon</if_group>
+    <field name="win.system.eventID">^10$</field>
+    <field name="win.eventdata.targetImage">\\lsass\.exe$</field>
+    <field name="win.eventdata.grantedAccess">0x1010|0x1410|0x1438|0x143a|0x1fffff</field>
+    <description>Possible credential dumping: process accessed lsass.exe memory (T1003.001)</description>
+    <mitre><id>T1003.001</id></mitre>
+    <group>credential_access,</group>
+  </rule>
+
+  <!-- Impossible travel: same account, two countries, < 4h apart (enriched by UEBA) -->
+  <rule id="100202" level="10">
+    <if_group>authentication_success</if_group>
+    <field name="win.eventdata.impossibleTravel">^1$</field>
+    <description>Impossible travel: successful login from distant geo-locations within 4 hours</description>
+    <mitre><id>T1078</id></mitre>
+    <group>initial_access,persistence,</group>
+  </rule>
+
+  <!-- Password spraying: many accounts, one source, many failures -->
+  <rule id="100203" level="11" frequency="10" timeframe="300">
+    <if_sid>100204</if_sid>
+    <same_source_ip />
+    <different_field>win.eventdata.targetUserName</different_field>
+    <description>Password spraying: 10+ distinct accounts failed from one source in 5 min (T1110.003)</description>
+    <mitre><id>T1110.003</id></mitre>
+    <group>brute_force,credential_access,</group>
+  </rule>
+  <rule id="100204" level="5">
+    <if_sid>18107</if_sid>
+    <field name="win.system.eventID">^4625$</field>
+    <description>Windows: failed login (baseline for spraying rule)</description>
+  </rule>
+
+  <!-- C2 beaconing: high-frequency same-destination connections -->
+  <rule id="100205" level="10" frequency="30" timeframe="600">
+    <if_group>sysmon</if_group>
+    <field name="win.system.eventID">^3$</field>
+    <same_dstip />
+    <description>Periodic outbound connections to single destination — possible C2 beaconing (T1071)</description>
+    <mitre><id>T1071</id></mitre>
+    <group>command_and_control,</group>
+  </rule>
+</group>
+
+
+<!-- ===== v2 ADVANTAGE RULES: behavior-based, evasion-resistant ===== -->
+<group name="bluedefense_v2,">
+
+  <!-- Ransomware v2: ANY mass rename (>80 files in 60s from one process) regardless of extension
+       + encryption-entropy heuristic: rapidly growing set of UNIQUE new extensions = suspicious.
+       Attackers renaming .locked->.lck2 no longer evade us. -->
+  <rule id="100300" level="14" frequency="80" timeframe="60">
+    <if_group>sysmon</if_group>
+    <field name="win.system.eventID">^11$</field>
+    <same_field>win.eventdata.image</same_field>
+    <description>ADV: Mass file modification (80+ in 60s) by single process — extension-agnostic ransomware detector (T1486)</description>
+    <mitre><id>T1486</id></mitre>
+    <group>ransomware,impact,</group>
+  </rule>
+
+  <!-- LSASS v2: behavioral — ANY non-whitelisted process opening lsass.exe AT ALL.
+       Access-mask games (0x101000 vs 0x1010) cannot evade a handle-open detector. -->
+  <rule id="100301" level="13">
+    <if_group>sysmon</if_group>
+    <field name="win.system.eventID">^10$</field>
+    <field name="win.eventdata.targetImage">\\lsass\.exe$</field>
+    <field name="win.eventdata.sourceImage">!\\(svchost|MsMpEng|wininit|csrss|services|lsm|winlogon)\.exe$</field>
+    <description>ADV: Unauthorized handle to lsass.exe (behavioral — access-mask evasion resistant, T1003.001)</description>
+    <mitre><id>T1003.001</id></mitre>
+    <group>credential_access,</group>
+  </rule>
+
+  <!-- Living-off-the-land: encoded/obfuscated command lines regardless of delimiters -->
+  <rule id="100302" level="10">
+    <if_group>sysmon</if_group>
+    <field name="win.system.eventID">^1$</field>
+    <field name="win.eventdata.commandLine">(frombase64string|::frombase64|\-enc\s+[a-z0-9+/=]{40,}|downloadstring|invoke-mimikatz|invoke-ninjacopy)</field>
+    <description>ADV: Obfuscated/encoded command execution (T1027/T1059.001)</description>
+    <mitre><id>T1027</id><id>T1059.001</id></mitre>
+    <group>defense_evasion,execution,</group>
+  </rule>
+
+  <!-- Canary tripwire: ANY access to the planted decoy file = near-100% true positive -->
+  <rule id="100303" level="15">
+    <if_group>syscheck</if_group>
+    <field name="file">\\canary\\.*(passwords|secrets|credentials).*</field>
+    <description>ADV: CANARY TRIPPED — decoy credential file accessed. This is an attack. Respond NOW.</description>
+    <mitre><id>T1003</id><id>T1552</id></mitre>
+    <group>canary,credential_access,</group>
+  </rule>
+</group>

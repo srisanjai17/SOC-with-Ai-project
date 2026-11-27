@@ -68,29 +68,22 @@ secrets/*
 !secrets/.gitkeep
 !secrets/.gitignore
 
-# Local scratch (preview logs, generated dumps)
+# Freebuff
 .freebuff/
 
 # Test artifacts
 .pytest_cache/
 .coverage
 htmlcov/
-tests/endpoint_report.json
-
-# Bundler tooling
-node_modules/
-.next/
-
-# Backups and scratch files
-*.bak
-*.orig
-*.tmp
 
 # Build
 dist/
 build/
 *.whl
 
-# Nested checkouts (never commit a second copy of the repo)
-SOC-with-Ai-project/
-SOC-with-AI/
+# Project runtime and dependency directories
+node_modules/
+.next/
+
+# Python bytecode
+*.pyc

@@ -1,0 +1,19 @@
+# Optional HA: second indexer + manager worker.
+# Usage: docker compose -f docker-compose.yml -f configs/compose.ha.yml up -d
+# Requires: cluster.name/discovery settings in configs/wazuh.indexer.yml updated to
+#           include BOTH nodes, and split-brain-safe master election (3 nodes ideal —
+#           use a small arbiter VM if you only have two physical boxes).
+services:
+  wazuh.indexer2:
+    image: wazuh/wazuh-indexer:4.10.0
+    hostname: wazuh.indexer2
+    restart: unless-stopped
+    environment:
+      - OPENSEARCH_JAVA_OPTS=-Xms2g -Xmx2g
+      - node.master: "true"
+      - discovery.seed_hosts: wazuh.indexer,wazuh.indexer2
+    volumes:
+      - wazuh_indexer2_data:/var/lib/wazuh-indexer
+      - ./configs/wazuh.indexer.yml:/usr/share/wazuh-indexer/opensearch.yml:ro
+volumes:
+  wazuh_indexer2_data:

@@ -1,48 +1,25 @@
-#!/bin/sh
-# ============================================================
-# SOC with AI — One-Click Development Setup (Unix/macOS)
-# Run this script to install everything:
-#   - Runtime dependencies (requirements.txt)
-#   - Dev dependencies (requirements-dev.txt)
-#   - Playwright Chromium (E2E tests)
-#   - Git hooks (pre-commit, commit-msg, post-merge, pre-push)
-# ============================================================
+#!/usr/bin/env bash
+# BlueDefense-AI — one-shot lab setup (Ubuntu/Debian). Run as a user with docker perms.
+set -euo pipefail
+echo "[*] Checking prerequisites..."
+command -v docker >/dev/null || { echo "Install Docker first: https://docs.docker.com/get-docker/"; exit 1; }
+docker compose version >/dev/null 2>&1 || { echo "Install docker compose plugin"; exit 1; }
+MEM=$(free -g | awk '/^Mem:/{print $2}'); [ "$MEM" -ge 15 ] || echo "[!] Warning: <16GB RAM detected"
 
-set -e
+echo "[*] Writing env file..."
+cp configs/.env.example .env 2>/dev/null || true
+[ -f .env ] && [ ! -s .env ] && cp configs/.env.example .env
+chmod 600 .env
+echo "  -> Edit .env and add your API keys + set a strong WAZUH_API_PASS"
 
-echo ""
-echo "========================================"
-echo "  SOC with AI - Development Setup"
-echo "========================================"
-echo ""
+echo "[*] Starting SIEM stack..."
+docker compose up -d
+echo "[*] Waiting for the dashboard (this takes 1-3 min)..."
+until curl -ks https://localhost >/dev/null; do sleep 10; done
+echo "[+] Stack up. Dashboard: https://localhost (see docker-compose.yml for credentials)"
 
-# Check if Python is available
-if ! command -v python3 >/dev/null 2>&1 && ! command -v python >/dev/null 2>&1; then
-    echo "ERROR: Python not found in PATH."
-    echo ""
-    echo "Install Python 3.10+:"
-    echo "  Ubuntu/Debian: sudo apt install python3 python3-pip"
-    echo "  macOS:         brew install python"
-    echo "  Fedora:        sudo dnf install python3"
-    echo ""
-    exit 1
-fi
+echo "[*] Installing Python AI layer..."
+pip3 install -q requests rich python-dotenv pyod pandas scikit-learn joblib
+echo "[*] (Optional) Ollama for AI triage: curl -fsSL https://ollama.com/install.sh | sh && ollama pull llama3.1:8b"
 
-# Find python command
-if command -v python3 >/dev/null 2>&1; then
-    PYTHON=python3
-else
-    PYTHON=python
-fi
-
-# Make the script executable if needed
-chmod +x scripts/setup_dev.py 2>/dev/null || true
-
-# Run the setup script
-$PYTHON scripts/setup_dev.py "$@"
-
-echo ""
-echo "========================================"
-echo "  Setup complete!"
-echo "========================================"
-echo ""
+echo "[+] Done. Next: enroll agents, then 'python ai/ai_triage.py --daemon'"

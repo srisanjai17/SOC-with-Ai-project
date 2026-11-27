@@ -1,0 +1,70 @@
+INFO:     Started server process [12364]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+
+  SOC with AI
+   Dashboard: http://127.0.0.1:8000/
+   Health:    http://127.0.0.1:8000/api/health
+
+INFO:     127.0.0.1:7563 - "GET /api/health HTTP/1.1" 200 OK
+File/permission error: timed out
+INFO:     127.0.0.1:7564 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7565 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7566 - "GET /login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7567 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7568 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7569 - "GET /api/monitoring/metrics HTTP/1.1" 200 OK
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID network_flows_api_network_flows_get for function network_flows at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\network.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID network_stats_api_network_stats_get for function network_stats at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\network.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID sensor_start_api_sensor_start_post for function sensor_start at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\network.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID sensor_stop_api_sensor_stop_post for function sensor_stop at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\network.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID phishing_stats_api_phishing_stats_get for function phishing_stats at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\ai.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID behavior_observe_api_behavior_observe_post for function behavior_observe at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\ai.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID behavior_signals_api_behavior_signals_get for function behavior_signals at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\ai.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID behavior_profile_api_behavior_profile__ip__get for function behavior_profile at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\ai.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID behavior_stats_api_behavior_stats_get for function behavior_stats at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\ai.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID threat_intel_stats_api_threat_intel_stats_get for function threat_intel_stats at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\security.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID threat_intel_lookup_api_threat_intel_lookup_post for function threat_intel_lookup at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\security.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID add_ioc_api_threat_intel_iocs_post for function add_ioc at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\security.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID enrich_alert_api_threat_intel_enrich_post for function enrich_alert at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\security.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID killchain_stats_api_killchain_stats_get for function killchain_stats at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\security.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID threat_intel_stats_api_threat_intel_stats_get for function threat_intel_stats at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\intelligence.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID add_ioc_api_threat_intel_iocs_post for function add_ioc at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\intelligence.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID hunt_stats_api_hunt_stats_get for function hunt_stats at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\hunting.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID list_playbooks_api_playbooks_get for function list_playbooks at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routers\hunting.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID dashboard__get for function dashboard at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routes.py
+  warnings.warn(message, stacklevel=1)
+C:\Users\SRISANJAI\AppData\Roaming\Python\Python314\site-packages\fastapi\openapi\utils.py:252: UserWarning: Duplicate Operation ID login_page_login_get for function login_page at C:\Users\SRISANJAI\Downloads\SOC project\src\api\routes.py
+  warnings.warn(message, stacklevel=1)
+INFO:     127.0.0.1:7570 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7571 - "GET /openapi.json HTTP/1.1" 200 OK
+Error in ai: cannot import name 'aggregator' from 'src.engine.aggregator' (C:\Users\SRISANJAI\Downloads\SOC project\src\engine\aggregator.py)
+INFO:     127.0.0.1:7573 - "GET /api/ai/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7574 - "GET /api/model-monitor/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7575 - "GET /api/db/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7576 - "GET /api/dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:7577 - "GET /api/system/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25936 - "GET /api/watchdog/alerts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25937 - "GET /api/db/alerts?limit=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25938 - "GET /api/monitoring/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42614 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42615 - "GET / HTTP/1.1" 200 OK

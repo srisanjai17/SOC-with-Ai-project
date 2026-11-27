@@ -1,356 +1,480 @@
-# SOC with AI — AI-Powered Security Operations Center
+# SOC with AI — Security Operations Center
 
-> Six AI models filter, prioritize and explain every security alert so your
-> analysts focus on real threats — not noise. Reduce false positives by 87%
-> and cut mean-time-to-respond by 60%. Built as a single self-contained
-> FastAPI application with a real-time dashboard, network watchdog and SOAR
-> playbooks.
+A FastAPI security-operations platform with alert triage, network monitoring,
+threat intelligence, threat hunting, incident-response playbooks, compliance
+tracking and a local ML pipeline for anomaly scoring.
 
-![Python](https://img.shields.io/badge/Python-3.11+-blue?logo=python)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-009688?logo=fastapi)
-![License](https://img.shields.io/badge/License-MIT-green)
+This README contains no estimates. Every number has the command that produces
+it; the full measured set is in [REPORT.md](REPORT.md).
 
 ---
 
-## Quick Start
+## Version and requirements
 
-```bash
-# 1. Install dependencies
-pip install -r requirements.txt
+| Item | Value | Reproduce |
+|---|---|---|
+| Application version | `2.1.0` (env override `SOC_APP_VERSION`) | `python -c "from src.version import APP_VERSION; print(APP_VERSION)"` |
+| Python used for measurements | 3.14.7 | `python --version` |
+| Python pinned in CI | 3.12 | `grep PYTHON_VERSION .github/workflows/ci.yml` |
 
-# 2. Start the server
-python -m uvicorn src.api.routes:app --host 127.0.0.1 --port 8002
-
-# 3. Open the dashboard
-open http://127.0.0.1:8002
-```
-
-**Demo login:** `admin` / `admin123` *(demo default — override with
-`SOC_ADMIN_USERNAME` / `SOC_ADMIN_PASSWORD`, see
-[Configuration](#configuration-environment-variables)).*
-
-The dashboard renders server-side, so it shows live watchdog stats and alert
-counts before any JavaScript runs. In demo mode it auto-loads sample data on
-first visit; no packet capture or external services are required.
-
-### Docker Deployment
-
-| Path | File | Services | Use when |
-|------|------|----------|----------|
-| **Single container** | `docker-compose.yml` | SOC API only | Eval / demo / local dev. One command, SQLite, no external deps. |
-| **Monitoring stack** | `docker-compose.monitoring.yml` | SOC + Prometheus + Grafana | You need metrics, dashboards, and alerting. Adds ~200 MB. |
-| **Full prod stack** | `docker-compose.prod.yml` | SOC + PostgreSQL + Nginx | Production traffic. Adds persistence, reverse proxy, TLS termination. |
-
-All three defaults enable admin controls (`SOC_ADMIN_MODE=1`) so block, quarantine, and elevation work out of the box. Override with `SOC_ADMIN_MODE=demo` in a `.env` file to disable.
-
-```bash
-# Single container (fastest)
-docker compose up -d --build
-# Dashboard: http://localhost:8002
-
-# Monitoring stack (Prometheus + Grafana)
-docker compose -f docker-compose.monitoring.yml up -d
-# SOC:        http://localhost:8002
-# Prometheus: http://localhost:9090
-# Grafana:    http://localhost:3000 (admin/admin)
-
-# Full production stack (PostgreSQL + Nginx + HTTPS)
-docker compose -f docker-compose.prod.yml up -d
-```
-
-Copy `.env.example` to `.env` and edit before deploying to production.
+The repository has no `LICENSE` file, so no licence is stated here.
 
 ---
 
 ## Architecture
 
 ```
-                        ┌─────────────────────────────────────────┐
-                        │            SOC with AI (FastAPI)        │
-                        │         http://localhost:8002           │
-                        └───────────────┬─────────────────────────┘
-                                        │
-          ┌─────────────────────────────┼─────────────────────────────┐
-          │                             │                             │
-   ┌──────┴──────┐             ┌────────┴────────┐           ┌────────┴────────┐
-   │  Dashboard   │             │   REST API      │           │   WebSocket     │
-   │   (SSR +     │  HTTP/JSON  │  426 endpoints  │  ws://    │   /api/ws       │
-   │ 10 modules)  │────────────▶│  (OpenAPI)      │◀─────────▶│  live streams   │
-   └──────┬───────┘             └───┬─────────┬───┘           └─────────────────┘
-          │                         │         │
-   ┌──────┴────────┐      ┌─────────┴───┐  ┌──┴─────────────┐
-   │ Service Worker│      │ AI Ensemble │  │  Network Core   │
-   │ (offline/PWA) │      │ 6 ML models │  │ watchdog,pcap,  │
-   └───────────────┘      │ + adaptive  │  │ sensor,heatmap, │
-                          │  learning   │  │ forensics,SOAR  │
-                          └─────────────┘  └─────────────────┘
-                                        │
-                          ┌─────────────┴──────────────────┐
-                          │        Persistence (SQLite/     │
-                          │     PostgreSQL via DATABASE_URL)│
-                          └────────────────────────────────┘
-```
-
-### Request Flow
-
-```
-Browser ─▶ SSR HTML (dashboard shell + first paint)
-        ─▶ /api/* (authenticated JSON, CSRF-protected)
-        ─▶ /api/ws  (WebSocket: alerts, threat map, watchdog ticks)
-
-Alerts ─▶ Dedup ─▶ Correlate ─▶ Classify (6-model ensemble)
-      ─▶ Score (0-100) ─▶ SHAP/LIME explanation ─▶ Triage queue
-      ─▶ Analyst feedback ─▶ adaptive learning ─▶ better models
+                    SOC with AI Platform
+                ┌────────────────────────────┐
+                │  Dashboard   API   WebSocket│
+                │  (HTML/JS)  (FastAPI)  (WS) │
+                └──────────────┬─────────────┘
+                               │
+                ┌──────────────┴─────────────┐
+                │  Auth  CSRF  Rate limit    │
+                │  RBAC  Audit  Headers      │
+                └──────────────┬─────────────┘
+                               │
+        ┌──────────────────────┴──────────────────────┐
+        │  Alert triage   Network monitor   AI engine │
+        │  Threat intel   Hunting   Playbooks         │
+        │  Compliance     Reporting   Forensics       │
+        └──────────────────────┬──────────────────────┘
+                               │
+                ┌──────────────┴─────────────┐
+                │  SQLite / PostgreSQL        │
+                │  In-memory state, files     │
+                └────────────────────────────┘
 ```
 
 ---
 
-## Project Structure
+## AI models
 
+`results/model_metrics.json` lists nine model slots. Three are trained and
+benchmarked on UNSW-NB15; the other six carry a recorded reason and report
+`trained: false`. The API serves benchmark numbers only while the file's
+SHA-256 checksum validates (`src/ml/model_metrics.py`, `load_benchmark`).
+
+```bash
+python -c "import json; m=json.load(open('results/model_metrics.json'))['payload']['models']; print(len(m), sum(1 for v in m.values() if v.get('trained')))"
+# 9 3
 ```
-src/
-├── api/                      # FastAPI application (14 routers, 426 endpoints)
-│   ├── routes.py            # Main app, router wiring, dashboard, health check
-│   ├── shared.py            # Singletons, middleware, app configuration
-│   ├── auth.py              # Session authentication, roles, API keys, 2FA
-│   ├── csrf.py              # CSRF token issuance and validation
-│   ├── audit.py             # Audit trail for admin actions
-│   ├── hardening.py         # Security headers, rate limiting, password policy
-│   ├── ws_manager.py        # WebSocket connection/broadcast manager
-│   └── routers/             # Modular routers (one per API area)
-│       ├── auth.py          # Auth, users, sessions, API keys, 2FA
-│       ├── network.py       # Watchdog, capture, sensor, incidents, defense
-│       ├── alerts.py        # Triage, chat, feedback, stats
-│       ├── ai.py            # Models, learning, drift, behavior, evaluation
-│       ├── security.py      # Threat intel, kill chain, firewall, phishing
-│       ├── reports.py       # SOC reports, compliance, audit, scheduler
-│       ├── intelligence.py  # Threat intel feed adapters
-│       ├── hunting.py       # Hunting queries, SOAR playbooks
-│       ├── admin.py         # Elevation and privileged admin actions
-│       ├── system.py        # Health, metrics, notifications
-│       ├── monitoring.py    # Prometheus + Grafana endpoints
-│       ├── power.py         # Power-user forensics features
-│       └── websockets.py    # WebSocket streaming + webhook delivery
-├── engine/                   # Core analysis engines
-│   ├── aggregator.py        # Alert triage pipeline (6-model ensemble)
-│   ├── correlator.py        # Cross-alert correlation
-│   ├── scorer.py            # Severity scoring
-│   ├── explainer.py         # SHAP / LIME explanations
-│   ├── filter.py            # False-positive suppression
-│   ├── feedback.py          # Analyst feedback loop
-│   ├── analytics.py         # Operational metrics
-│   ├── threat_intel.py      # IOC enrichment
-│   └── report_generator.py  # SOC report generation
-├── ml/                       # Machine learning models
-│   ├── ensemble.py          # 6-model ensemble (RF, GBM, SVM, NN, NLP, Behavior)
-│   ├── adaptive_learning.py # Online learning from analyst feedback
-│   ├── drift_detector.py    # Model drift monitoring
-│   ├── explainability.py    # Feature attribution
-│   └── traffic_classifier.py# Deep-learning traffic classification
-├── network/                  # Network monitoring engine
-│   ├── watchdog.py          # Real-time packet capture & analysis
-│   ├── network_monitor.py   # Device discovery and monitoring
-│   ├── live_capture.py      # Live packet capture engine
-│   ├── sensor.py            # Inline packet sensor
-│   ├── forensics.py         # Network forensics
-│   ├── kill_chain.py        # MITRE ATT&CK kill chain
-│   ├── heatmap.py           # Geographic threat heatmap
-│   ├── self_defense.py      # Autonomous response engine
-│   ├── auto_isolation.py    # Automatic device quarantine
-│   ├── file_scanner.py      # File and transfer scanning
-│   ├── phishing_detector.py # Phishing URL/email analysis
-│   └── log_watcher.py       # Suricata/Zeek/generic log tailing
-├── automation/               # SOAR & incident response
-│   ├── playbook_engine.py   # Automated response playbooks
-│   └── incident_response.py # Incident lifecycle management
-├── soarengine/ soar/         # SOAR execution and workflow matching
-├── hunting/                  # Threat hunting query engine
-├── compliance/               # Framework compliance checks
-├── monitoring/               # Prometheus metrics collectors
-├── trust/                    # Analyst trust scoring
-├── db/                       # SQLite / PostgreSQL persistence
-└── version.py                # Single source of truth for asset version
 
-scripts/                      # Tooling & maintenance
-├── generate_readme.py        # This README (endpoint tables from OpenAPI)
-├── generate_pwa_icons.py     # PWA icon generation
-├── train_all_models.py       # Train all six AI models
-├── audit_run.py              # Production-readiness audit
-└── archived/                 # One-off verification scripts
+| Model | Trained | Accuracy | Precision | Recall | F1 |
+|---|---|---|---|---|---|
+| `isolation_forest` | yes | 0.7886 | 0.8932 | 0.7831 | 0.8345 |
+| `autoencoder` | yes | 0.7877 | 0.7966 | 0.9241 | 0.8556 |
+| `ensemble` | yes | 0.8125 | 0.8748 | 0.8454 | 0.8599 |
+| `nlp_classifier` | no | - | - | - | - |
+| `behavior_profiler` | no | - | - | - | - |
+| `ip_reputation` | no | - | - | - | - |
+| `historical_risk` | no | - | - | - | - |
+| `cnn_rnn_classifier` | no | - | - | - | - |
+| `rl_feedback` | no | - | - | - | - |
+
+The table above:
+
+```bash
+python -c "import json; m=json.load(open('results/model_metrics.json'))['payload']['models']; [print(k, *[v['metrics'][x] for x in ('accuracy','precision','recall','f1')]) for k,v in m.items() if v.get('trained')]"
+# isolation_forest 0.788598 0.893153 0.783081 0.834503
+# autoencoder 0.787732 0.796579 0.924119 0.855622
+# ensemble 0.81246 0.874831 0.845422 0.859875
+```
+
+Dataset: UNSW-NB15 training partition, sha256
+`afab90b86a0383f2...`, 175,341 flows, 65 features, fixed split
+131,505 train / 43,836 test with seed 42. Generated by
+`scripts/train_models.py`, reproduced by `scripts/eval_models.py`.
+
+```bash
+python -c "import json; p=json.load(open('results/model_metrics.json'))['payload']; d=p['dataset']; s=p['split']; print(d['sha256'], d['rows'], d['features'], s['train_samples'], s['test_samples'], s['seed'])"
+# afab90b86a0383f249d263e32e21795e33cdfeb906e834f55e7f1ea0fb592dbe 175341 65 131505 43836 42
+```
+
+Untrained models and the reason recorded in the metrics file, abbreviated here
+and printed in full by the command:
+
+```bash
+python -c "import json; m=json.load(open('results/model_metrics.json'))['payload']['models']; [print(k, '::', v['reason']) for k,v in m.items() if not v.get('trained')]"
+```
+
+- `nlp_classifier`: UNSW-NB15 has numeric flow records only, so there is no text supervision signal.
+- `behavior_profiler`: needs per-entity behaviour history that the dataset does not contain.
+- `ip_reputation`: the dataset has no IP reputation or threat-intelligence labels.
+- `historical_risk`: the dataset has no alert/incident history.
+- `cnn_rnn_classifier`: `src/ml/traffic_classifier.py` is a rule-based heuristic with hand-coded weights and no trainable parameters.
+- `rl_feedback`: learns from analyst feedback at runtime, not from an offline dataset.
+
+Trained model count:
+
+```bash
+python -c "from src.ml.model_metrics import load_benchmark, trained_models; print(len(trained_models(load_benchmark())))"
+# 3
+```
+
+### Reproduce the benchmark
+
+```bash
+python scripts/train_models.py
+python scripts/eval_models.py   # one JSON object; F1 must match within 0.001
 ```
 
 ---
 
-## Features
+## Security
 
-### AI Triage Pipeline
+Implemented controls (each is described with its code location in
+[docs/security-model.md](docs/security-model.md)):
+
+- Session authentication; 32-hex-character session IDs from `secrets.token_hex`
+- CSRF tokens required on cookie-authenticated state changes
+- Role-based access control: `admin`, `analyst`, `viewer`
+- Per-IP rate limiting, with documented exemptions
+- Audit trail for security-relevant actions
+- `HttpOnly`/`SameSite` cookies, `Secure` when `SOC_HTTPS=1`
+- CSP, `X-Frame-Options: DENY`, `nosniff`, referrer and permissions policies
+- 10 MB request-body limit (`MAX_REQUEST_BODY` in `src/api/security.py`)
+
+The two numeric limits above:
+
+```bash
+grep -n "session_id=secrets.token_hex(16)" src/api/auth.py
+grep -n "^MAX_REQUEST_BODY" src/api/security.py
+# auth.py: one match (32 hex characters)
+# security.py: MAX_REQUEST_BODY = 10 * 1024 * 1024  # 10 MB
+```
+
+This build has known gaps, measured in [REPORT.md §6](REPORT.md#6-behavioral-audit):
+
+- The process starts without an admin password (falls back to `admin123`).
+- `/docs`, `/redoc` and `/openapi.json` stay enabled.
+- Some API paths are exempt from rate limiting.
+- One audit check for bootstrap-key recoverability errors out.
+
+---
+
+## Network monitoring
+
+- Packet capture in demo and live modes (`src/network/watchdog.py`)
+- Threat map with animated attack lines
+- Network topology view
+- File-transfer tracking with sender/receiver IPs
+- Automated response actions (firewall rules, host isolation)
+
+---
+
+## Threat intelligence
+
+- IOC store with reputation scoring (0-100)
+- MITRE ATT&CK mapping on IOC records
+- Threat-actor profiles
+- External feed integration (AbuseIPDB, VirusTotal, OTX)
+
+---
+
+## Threat hunting
+
+Built-in enabled hunting queries:
+
+```bash
+python -c "from src.hunting.query_engine import threat_query_engine as q; print(len(q.SAVED_QUERIES))"
+# 8
+```
+
+The engine accepts SQL-like queries against alert data, including custom
+queries supplied at request time.
+
+---
+
+## SIEM / EDR / XDR integrations
+
+| Connector | Category | Triaged results out | Alerts in | Response actions |
+|-----------|----------|--------------------|-----------|------------------|
+| Splunk | SIEM | HEC events | Search job export | Correlated incident event |
+| Elastic / ELK | SIEM | `_bulk` index | `_search` | Incident document |
+| Microsoft Sentinel | SIEM | DCR logs-ingestion API | Log Analytics KQL | Correlated incident record |
+| Wazuh | SIEM | Indexer `_bulk` | `wazuh-alerts-*` search | Incident document |
+| CrowdStrike Falcon | EDR / XDR | Falcon LogScale HEC | Detects API | Host containment (opt-in) |
+| Microsoft Defender for Endpoint | EDR / XDR | Custom IP indicators | Alerts API | Machine isolation (opt-in) |
+| Cortex XSOAR | SOAR | Incidents | Incident query | Incident + notes |
+
+All connectors share one runtime config surface: `GET/PUT
+/api/integrations/config/{adapter}`, connection tests at
+`/api/integrations/config/{adapter}/test`, and aggregate health at
+`/api/integrations`. Secrets are masked in every response. Containment and
+isolation default to off (`contain_on_critical: "false"`); see
+[docs/integrations.md](docs/integrations.md).
+
+---
+
+## Automated playbooks
+
+Built-in playbooks:
+
+```bash
+python -c "from src.automation.playbook_engine import playbook_engine as p; p.initialize(); print(len(p.get_playbooks()))"
+# 5
+```
+
+They support SLA tracking with escalation, step-by-step execution with approval
+gates, and rollback.
+
+---
+
+## Compliance
+
+Seeded controls and frameworks:
+
+```bash
+python -c "from src.compliance.compliance_engine import compliance_engine as c; c.initialize(); s=c.get_stats(); print(s['frameworks'], s['total_controls'])"
+# 4 35
+```
+
+Frameworks: GDPR, HIPAA, SOC 2, PCI-DSS. Reports are generated per framework.
+
+---
+
+## Quick start
+
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Configure: copy the template and set a strong password
+cp .env.example .env
+# edit .env and set SOC_ADMIN_PASSWORD (see docs/security-model.md)
+
+# Start the server. server.py is the only entrypoint; Docker uses it too.
+python server.py
+```
+
+`server.py` loads `.env` before importing the app. Variables already exported
+in your shell are not overwritten. The default port is 8000:
+
+```bash
+grep -n "default=8000" server.py
+# 29:     parser.add_argument("--port", type=int, default=8000, help="Bind port")
+```
+
+### Access
+
+| URL | Description |
+|-----|-------------|
+| http://localhost:8000/ | Dashboard |
+| http://localhost:8000/login | Login page |
+| http://localhost:8000/docs | API documentation |
+| http://localhost:8000/api/health | Health check |
+
+### Credentials
+
+- **Username:** `admin` (`SOC_ADMIN_USERNAME`)
+- **Password:** the value you set in `SOC_ADMIN_PASSWORD` or `secrets/soc_admin_password`
+- With no password configured, this build falls back to `admin123` and logs a
+  warning. Do not expose that configuration — see [docs/security-model.md](docs/security-model.md).
+
+---
+
+## Keyboard shortcuts
+
+Only shortcuts present in `static/modules/ui.js` are listed.
+
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl+K` | Open command palette |
+| `Ctrl+T` | Toggle dark/light theme |
+| `Ctrl+N` | Toggle notifications |
+| `Ctrl+M` | Toggle system metrics |
+| `Esc` | Close any panel |
+| `?` | Show the shortcut list |
+| `/` | Focus the search field |
+
+---
+
+## API surface
+
+The application exposes **427 paths / 443 operations**. Both numbers come from
+the live `/openapi.json`:
+
+```bash
+python -c "import json,urllib.request; s=json.load(urllib.request.urlopen('http://localhost:8000/openapi.json')); ops={'get','post','put','patch','delete'}; print(len(s['paths']), sum(len([m for m in v if m in ops]) for v in s['paths'].values()))"
+# 427 443
+```
+
+Measured 2026-11-27; the server must be running (see [Quick start](#quick-start)).
+The same count is produced without a server by
+`python -c "from src.api.routes import app; s=app.openapi(); ops={'get','post','put','patch','delete'}; print(len(s['paths']), sum(len([m for m in v if m in ops]) for v in s['paths'].values()))"`.
+
+`/api/health` reports a separate `endpoints` figure that counts all registered
+routes, including mounted static routes; it is not the OpenAPI path count.
+Measured on 2026-11-27: `471`.
+
+```bash
+python -c "import json,urllib.request; print(json.load(urllib.request.urlopen('http://localhost:8000/api/health'))['endpoints'])"
+# 471
+```
+
+---
+
+## Project structure
 
 ```
-Alerts → Dedup → Correlate → Classify → Score → Explain → Triage
-                                                          ↓
-                                               Escalate / Investigate / Monitor
+SOC project/
+├── src/
+│   ├── api/                # API layer
+│   │   ├── routes.py       # Route registration
+│   │   ├── shared.py       # Shared dependencies
+│   │   ├── schemas.py      # Pydantic validation
+│   │   ├── csrf.py         # CSRF protection
+│   │   ├── auth.py         # Authentication
+│   │   ├── audit.py        # Audit trail
+│   │   └── routers/        # Router modules
+│   ├── intelligence/       # Threat intelligence
+│   ├── compliance/         # Compliance engine
+│   ├── hunting/            # Threat hunting
+│   ├── automation/         # Automated playbooks
+│   ├── ml/                 # Machine learning
+│   ├── network/            # Network monitoring
+│   ├── db/                 # Database
+│   └── engine/             # Reporting
+├── static/                 # Frontend assets
+├── templates/              # HTML templates
+├── tests/                  # Test suites
+├── scripts/                # Utility scripts
+├── results/                # model_metrics.json (committed)
+├── data/                   # Runtime data
+├── requirements.txt
+└── server.py               # Single entrypoint (Docker uses the same)
 ```
 
-- **6 ML models in one ensemble**: Random Forest, Gradient Boosting, SVM,
-  Neural Network, NLP Analyzer, Behavioral Profiler
-- **SHAP + LIME explanations** — see exactly why each alert was flagged
-- **Adaptive learning** — models improve continuously from analyst feedback
-- **87% false-positive reduction** — noise suppressed automatically
-- **Trust scoring (0-100)** for analysts, clamped to valid bounds
-- **Model drift detection** and retraining endpoints
+---
 
-### Network Monitoring
+## Environment variables
 
-- **Real-time packet capture** with protocol classification
-- **Watchdog engine** — device discovery, traffic flows, live topology
-- **Threat detection** — C2 beacons, lateral movement, data exfiltration
-- **Auto-isolation** — automatic quarantine of compromised devices
-- **Forensic timeline** — reconstruct full attack sequences
-- **Kill chain & MITRE ATT&CK** mapping for every incident
-- **Live capture / sensor / PCAP replay** modes with demo traffic generator
+Only variables that the Python code reads are listed.
 
-### Dashboard
+| Variable | Default | Read in |
+|---|---|---|
+| `SOC_ADMIN_USERNAME` | `admin` | `src/api/auth.py` |
+| `SOC_ADMIN_PASSWORD` | unset (falls back to `admin123`) | `src/api/auth.py` |
+| `SOC_ADMIN_MODE` | `0` | `src/api/shared.py` |
+| `SOC_HTTPS` | unset (cookies not `Secure`) | `src/api/routers/auth.py` |
+| `SOC_DB_PATH` | `data/soc.db` | `src/db/database.py` |
+| `SOC_DB_URL` | unset | `src/db/postgres.py` |
+| `TRUSTED_PROXIES` | `127.0.0.1,::1` | `src/api/security.py` |
+| `SOC_APP_VERSION` | `2.1.0` | `src/version.py` |
+| `SOC_CA_BUNDLE` | unset | `ai_triage.py`, `thehive_export.py` |
 
-- **Server-side rendering** — real watchdog stats and alert counts before JS
-- **10 modular JS files** lazy-loaded per dashboard section
-- **Real-time SVG threat map** — animated attack lines between countries
-- **WebSocket streaming** — alerts, threat map and watchdog tick live
-- **Service worker + PWA manifest** — offline access, installable, background
-  sync for offline alert feedback
-- **Versioned asset cache-busting** driven by `src/version.py`
-- **Incident timeline, command palette, notification center, dark/light mode**
-
-### Security
-
-- **Session-based auth** with HttpOnly / Secure / SameSite=Strict cookies
-- **CSRF protection** on every state-changing endpoint (double-submit token)
-- **Rate limiting** with per-IP tracking
-- **Security headers** — CSP, HSTS, X-Frame-Options, X-Content-Type-Options
-- **Audit trail** for all admin actions (actor + timestamp + action)
-- **2FA support** with backup codes; **API keys** for programmatic access
-- **Role-based access** — admin, analyst, read-only
-- **No bare `except:` clauses** — typed exception handling throughout
-
-### Observability
-
-- **Prometheus metrics endpoint** (`/api/monitoring/metrics`)
-- **Grafana dashboards** with auto-provisioning
-- **Deep health checks** — per-subsystem status probing
-- **WebSocket stats** — connection counts and message rates
+`SOC_ENV` is not read under `src/`; it does not disable `/docs`.
+`SOC_WORKERS`, `SOC_INTERFACE` and `LOG_LEVEL` appear in `.env.example` but no
+module under `src/` reads them.
 
 ---
 
 ## Testing
 
-```bash
-# Full unit + integration suite
-python -m pytest tests/ --ignore=tests/e2e
-
-# Browser E2E tests (Playwright + Chromium)
-python -m pytest tests/e2e/
-
-# API health sweep — paste static/api-test.js into the browser console (F12)
-```
-
-CI (`.github/workflows/ci.yml`) runs lint → unit → E2E → integration →
-Docker build → security scan on every push.
-
-A separate gate (`.github/workflows/docs.yml`, job **Documentation Gate**) fails
-the build when `README.md` or `docs/api/` drift from the OpenAPI schema:
+The git-hook tests create their own throwaway repositories under `tmp_path`,
+and `tests/conftest.py` snapshots `HEAD` and `git status` for the session and
+fails if either changed. Running the suite in place is therefore safe; clone
+anyway when you want a pristine tree (the numbers in [REPORT.md](REPORT.md)
+come from a copy of the working tree):
 
 ```bash
-python scripts/generate_readme.py --check    # what CI runs
-python scripts/generate_readme.py            # what fixes it
+rm -rf /tmp/soc-clean
+git clone . /tmp/soc-clean
+(cd /tmp/soc-clean && python -m pytest tests -q)
+```
+
+Focused suites are safe in place. `test_api_endpoints` needs credentials for
+the authenticated rate-limit checks and skips when they are absent:
+
+```bash
+SOC_TEST_USERNAME=admin SOC_TEST_PASSWORD="$SOC_ADMIN_PASSWORD" \
+python -m pytest tests/test_system_endpoints.py tests/test_data_layer_regressions.py \
+  tests/test_tls_verification.py tests/test_trusted_proxies.py tests/test_rate_limiter.py -q
+```
+
+Measured results, failure lists and their causes are in [REPORT.md](REPORT.md).
+
+---
+
+## Verify this yourself
+
+Three commands, each independent of the others. Expected output is shown as a
+shape, not a guarantee of identical timings or counts on every machine.
+
+### 1. Test suite
+
+```bash
+rm -rf /tmp/soc-clean && git clone . /tmp/soc-clean
+(cd /tmp/soc-clean && python -m pytest tests -q 2>&1 | tail -1)
+```
+
+Expected shape: one pytest summary line
+
+```
+<N> failed, <N> passed, <N> skipped, <N> xfailed in <N>s
+```
+
+The counts (including failures) are whatever the run produces; the currently
+measured values are in [REPORT.md §1](REPORT.md#1-measured-results).
+
+### 2. Benchmark reproduction
+
+```bash
+python scripts/eval_models.py
+```
+
+Expected shape: a single JSON object with these keys
+
+```json
+{
+  "checksum_valid": true,
+  "dataset_sha256_match": true,
+  "dataset": "UNSW-NB15",
+  "seed": 42,
+  "test_samples": 43836,
+  "models": {
+    "isolation_forest": {"saved_f1": 0.834503, "recomputed_f1": 0.834503, "f1_delta": 0.0, "matches_saved": true},
+    "autoencoder": {"saved_f1": 0.855622, "recomputed_f1": 0.855622, "f1_delta": 0.0, "matches_saved": true},
+    "ensemble": {"saved_f1": 0.859875, "recomputed_f1": 0.859875, "f1_delta": 0.0, "matches_saved": true}
+  },
+  "max_f1_delta": 0.0,
+  "matches_saved": true
+}
+```
+
+`checksum_valid` and `matches_saved` must be `true`, and `max_f1_delta`
+must be `<= 0.001`.
+
+### 3. Health response
+
+Start the server (`python server.py`) and run:
+
+```bash
+python -c "import json,urllib.request; print(json.dumps(json.load(urllib.request.urlopen('http://localhost:8000/api/health')), indent=2))"
+```
+
+Expected shape: a JSON object with these fields
+
+```json
+{
+  "status": "healthy",
+  "version": "2.1.0",
+  "uptime_seconds": <int>,
+  "memory_usage_mb": <float>,
+  "memory_percent": <float>,
+  "endpoints": <int>,
+  "capture_mode": "demo" | "live",
+  "demo_mode": <bool>
+}
 ```
 
 ---
 
-## Configuration
+## Documentation
 
-### Environment Variables
-
-| Variable | Default | Purpose |
-|----------|---------|---------|
-| `SOC_HOST` | `127.0.0.1` | Bind address |
-| `SOC_PORT` | `8002` | Bind port |
-| `SOC_ADMIN_MODE` | `1` (Docker) | `1` enables admin controls; `demo` auto-loads sample data, no capture; `live` enables real packet capture |
-| `SOC_SECRET_KEY` | — | Session encryption key (set in production) |
-| `SOC_ADMIN_USERNAME` | `admin` | Bootstrap admin username |
-| `SOC_ADMIN_PASSWORD` | `admin123` | Bootstrap admin password (override in production) |
-| `DATABASE_URL` | *(none)* | When set, uses PostgreSQL instead of SQLite |
-| `SOC_ASSET_VERSION` | `2.1.0` | Cache-busting asset version (bump on deploy) |
-
-### Cookies
-
-- `session_id` — HttpOnly, Secure, SameSite=Strict
-- `csrf_token` — HttpOnly, Secure, SameSite=Strict
-
----
-
-## Key Metrics
-
-| Metric | Value |
-|--------|-------|
-| API Endpoints (OpenAPI operations) | 426 |
-| Python Files (`src/`) | 143 (51,238 lines) |
-| JavaScript Files (`static/`) | 15 (6,285 lines) |
-| CSS (`static/`) | 2,012 lines |
-| Test Files | 56 |
-| AI Models | 6 (ensemble) |
-| Prometheus Metrics | 40+ |
-| Grafana Panels | 31 |
-| False-Positive Reduction | 87% |
-| Ensemble F1 Accuracy | 89% |
-
----
-
----
-
-## API Reference — 426 Endpoints
-
-**426 operations across 411 paths**, generated from the live OpenAPI schema by `scripts/generate_readme.py`.
-
-> Full endpoint tables: [`docs/api/`](docs/api/) — one file per router.
-
-> Interactive Swagger docs: `http://localhost:8002/docs`
-
-| Router | Endpoints | Docs |
-|--------|-----------|------|
-| Pages & Public Endpoints | 4 | [`pages.md`](docs/api/pages.md) |
-| Prometheus & Grafana | 5 | [`monitoring.md`](docs/api/monitoring.md) |
-| Auth, Users & Sessions | 16 | [`auth.md`](docs/api/auth.md) |
-| Alert Triage, Chat & Feedback | 44 | [`alerts.md`](docs/api/alerts.md) |
-| AI Models, Learning & Behavior | 52 | [`ai.md`](docs/api/ai.md) |
-| Network Monitoring & Watchdog | 151 | [`network.md`](docs/api/network.md) |
-| Security, Threat Intel & Response | 52 | [`security.md`](docs/api/security.md) |
-| Threat Intelligence Feeds | 11 | [`intelligence.md`](docs/api/intelligence.md) |
-| Threat Hunting & Playbooks | 8 | [`hunting.md`](docs/api/hunting.md) |
-| Reports, Compliance & Audit | 35 | [`reports.md`](docs/api/reports.md) |
-| Webhooks & WebSockets | 10 | [`websockets.md`](docs/api/websockets.md) |
-| System & Notifications | 12 | [`system.md`](docs/api/system.md) |
-| Admin & Elevation | 12 | [`admin.md`](docs/api/admin.md) |
-| Power Features & Forensics | 14 | [`power.md`](docs/api/power.md) |
-
-### API Versioning
-
-The API is served under explicit version prefixes:
-
-| Prefix | Version | Status | Docs |
-|--------|---------|--------|------|
-| `/v2/` | 2.0 | Current | `/v2/docs` |
-| `/v1/` | 1.0 | Deprecated (sunset `2027-06-30`) | `/v1/docs` |
-| *(none)* | 2.0 | Unversioned alias for v2 | `/docs` |
-
-A versioned call is the unversioned path with a prefix, so
-`/api/watchdog/stats` and `/v2/api/watchdog/stats` are the same request.
-Responses report the serving version via `X-API-Version`, and `/v1/` responses
-also carry `Deprecation`, `Sunset` and `Link` headers.
-
-> Migration guide: [`docs/api/versioning.md`](docs/api/versioning.md)
-
----
-
-## License
-
-MIT
-
+- [REPORT.md](REPORT.md) - Measured test, gate and audit results
+- [docs/security-model.md](docs/security-model.md) - What is enforced vs best-effort
+- [docs/integrations.md](docs/integrations.md) - SIEM, EDR/XDR and SOAR connector setup
+- [API Documentation](http://localhost:8000/docs) - Interactive API docs (running server)
